@@ -1,49 +1,199 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KJD Web</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: white;
-      color: #252525;
-      text-align: center;
-    }
-    header {
-      background: #800020;
-      color: white;
-      padding: 25px;
-    }
-    main {
-      padding: 50px 20px;
-    }
-    h1 {
-      font-size: 32px;
-    }
-    button {
-      background: #800020;
-      color: white;
-      border: none;
-      padding: 14px 25px;
-      border-radius: 8px;
-      font-size: 16px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KJD AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #ffffff;
+  color: #202124;
+}
+
+header {
+  background: #800020;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 27px;
+}
+
+header p {
+  margin-bottom: 0;
+  font-size: 14px;
+}
+
+main {
+  max-width: 750px;
+  margin: auto;
+  padding: 25px 16px;
+}
+
+.welcome {
+  text-align: center;
+  margin: 35px 0;
+}
+
+.welcome h2 {
+  font-size: 26px;
+}
+
+.welcome p {
+  color: #666;
+}
+
+#chat {
+  min-height: 300px;
+  padding: 10px 0;
+}
+
+.message {
+  padding: 13px 16px;
+  border-radius: 15px;
+  margin: 12px 0;
+  max-width: 90%;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.user {
+  background: #800020;
+  color: white;
+  margin-left: auto;
+}
+
+.bot {
+  background: #f1f1f1;
+  color: #222;
+  margin-right: auto;
+}
+
+.input-area {
+  display: flex;
+  gap: 8px;
+  position: sticky;
+  bottom: 0;
+  background: white;
+  padding: 12px 0;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 25px;
+  font-size: 16px;
+  outline: none;
+}
+
+button {
+  background: #800020;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 0 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:active {
+  opacity: 0.7;
+}
+
+footer {
+  text-align: center;
+  color: #888;
+  font-size: 12px;
+  padding: 20px;
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <h1>KJD Web</h1>
-    <p>Un mundo de posibilidades</p>
-  </header>
-  <main>
-    <h1>¡Bienvenido!</h1>
-    <p>Tu espacio para descubrir, aprender y explorar.</p>
-    <button onclick="alert('¡Bienvenido a KJD Web!')">
-      Comenzar
-    </button>
-  </main>
+
+<header>
+  <h1>KJD AI</h1>
+  <p>Tu espacio para descubrir el mundo</p>
+</header>
+
+<main>
+
+  <section class="welcome" id="welcome">
+    <h2>¡Hola! 👋</h2>
+    <p>Bienvenido a KJD AI. ¿Qué te gustaría descubrir hoy?</p>
+  </section>
+
+  <div id="chat"></div>
+
+  <div class="input-area">
+    <input
+      type="text"
+      id="question"
+      placeholder="Escribe tu pregunta..."
+      autocomplete="off"
+    >
+    <button onclick="sendMessage()">Enviar</button>
+  </div>
+
+</main>
+
+<footer>
+  KJD AI © 2026 · Todos los derechos reservados
+</footer>
+
+<script>
+function sendMessage() {
+  const input = document.getElementById("question");
+  const chat = document.getElementById("chat");
+  const welcome = document.getElementById("welcome");
+
+  const question = input.value.trim();
+
+  if (!question) return;
+
+  welcome.style.display = "none";
+
+  const userMessage = document.createElement("div");
+  userMessage.className = "message user";
+  userMessage.textContent = question;
+  chat.appendChild(userMessage);
+
+  input.value = "";
+
+  const botMessage = document.createElement("div");
+  botMessage.className = "message bot";
+  botMessage.textContent =
+    "¡Gracias por probar KJD AI! Esta es nuestra primera versión. Todavía estamos trabajando para conectar una inteligencia artificial real que pueda responder tus preguntas.";
+  chat.appendChild(botMessage);
+
+  window.scrollTo({
+    top: document.body.scrollHeight,
+    behavior: "smooth"
+  });
+}
+
+document.getElementById("question").addEventListener(
+  "keydown",
+  function(event) {
+    if (event.key === "Enter") {
+      sendMessage();
+    }
+  }
+);
+</script>
+
 </body>
 </html>
