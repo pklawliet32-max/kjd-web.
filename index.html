@@ -4,738 +4,315 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#123B70">
-<meta name="description" content="MotorRadiz: academia y enciclopedia automotriz. Aprende mecánica, motores y tecnología de vehículos.">
-<title>MotorRadiz ✿ | Academia Automotriz</title>
-
+<meta name="theme-color" content="#123b70">
+<title>MotorRadiz | Academia Automotriz</title>
 <style>
-:root {
-  --navy:#123B70;
-  --blue:#2463A6;
-  --light:#5B9BD5;
-  --yellow:#F4C542;
-  --pale:#EAF2FA;
-  --white:#fff;
-  --text:#172B43;
-  --muted:#64748b;
-  --bg:#f4f7fb;
+:root{
+ --navy:#123b70;--blue:#2463a6;--light:#5b9bd5;
+ --pale:#eaf2fa;--yellow:#f4c542;--white:#fff;
+ --ink:#172b43;--muted:#65758b;--bg:#f4f7fb;
+ --line:#dce5ef;--shadow:0 8px 28px #102c4d12;
 }
-
-* {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
-
-html { scroll-behavior:smooth; }
-
-body {
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  line-height:1.6;
-}
-
-button,input,select { font:inherit; }
-
-header {
-  background:var(--navy);
-  color:white;
-  padding:16px 6%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:15px;
-  border-bottom:4px solid var(--yellow);
-  position:sticky;
-  top:0;
-  z-index:10;
-}
-
-.logo {
-  font-size:26px;
-  font-weight:bold;
-  white-space:nowrap;
-}
-
-.logo span { color:#83c5ff; }
-.flower { color:var(--yellow); }
-
-nav {
-  display:flex;
-  flex-wrap:wrap;
-  gap:17px;
-}
-
-nav a {
-  color:white;
-  text-decoration:none;
-  font-size:13px;
-}
-
-nav a:hover { color:var(--yellow); }
-
-.hero {
-  background:linear-gradient(120deg,#102f58,#2463a6);
-  color:white;
-  text-align:center;
-  padding:75px 7%;
-  position:relative;
-  overflow:hidden;
-}
-
-.hero:before,.hero:after {
-  content:"";
-  position:absolute;
-  width:110px;
-  height:4px;
-  background:var(--yellow);
-}
-
-.hero:before { top:30px;left:7%; }
-.hero:after { bottom:30px;right:7%; }
-
-.hero h1 {
-  font-size:clamp(32px,6vw,49px);
-  line-height:1.2;
-  margin-bottom:16px;
-}
-
-.hero p {
-  max-width:700px;
-  margin:auto;
-  color:#e3efff;
-  font-size:17px;
-}
-
-.hero button {
-  margin-top:25px;
-  padding:13px 25px;
-  border:2px solid var(--yellow);
-  border-radius:7px;
-  background:var(--yellow);
-  color:var(--navy);
-  font-weight:bold;
-  cursor:pointer;
-}
-
-.hero button:hover { background:white; }
-
-.search-area {
-  max-width:750px;
-  margin:30px auto 0;
-}
-
-.search-area input {
-  width:100%;
-  padding:16px;
-  border:2px solid transparent;
-  border-radius:9px;
-  outline:none;
-  font-size:16px;
-}
-
-.search-area input:focus { border-color:var(--yellow); }
-
-.search-hint {
-  color:#d8eaff;
-  font-size:12px;
-  margin-top:8px;
-}
-
-.section {
-  padding:48px 7%;
-  scroll-margin-top:90px;
-}
-
-.section-heading {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  margin-bottom:8px;
-}
-
-.section-heading h2 {
-  color:var(--navy);
-  font-size:27px;
-}
-
-.yellow-line {
-  width:42px;
-  height:4px;
-  border-radius:5px;
-  background:var(--yellow);
-  flex-shrink:0;
-}
-
-.subtitle {
-  color:var(--muted);
-  margin-bottom:24px;
-}
-
-.stats {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
-  gap:14px;
-  padding:25px 7%;
-}
-
-.stat {
-  background:white;
-  padding:19px;
-  text-align:center;
-  border-radius:10px;
-  border-bottom:3px solid var(--yellow);
-  box-shadow:0 3px 12px #18385c0c;
-}
-
-.stat strong {
-  display:block;
-  color:var(--blue);
-  font-size:25px;
-}
-
-.stat span {
-  color:var(--muted);
-  font-size:13px;
-}
-
-.filters {
-  display:flex;
-  flex-wrap:wrap;
-  gap:9px;
-  margin-bottom:24px;
-}
-
-.filters button {
-  padding:9px 15px;
-  border:1px solid #cbd5e1;
-  border-radius:20px;
-  background:white;
-  color:var(--navy);
-  cursor:pointer;
-}
-
-.filters button.active,
-.filters button:hover {
-  background:var(--blue);
-  color:white;
-  border-color:var(--yellow);
-}
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(225px,1fr));
-  gap:18px;
-}
-
-.card {
-  background:white;
-  border:1px solid #e2e8f0;
-  border-bottom:4px solid var(--yellow);
-  border-radius:11px;
-  overflow:hidden;
-  box-shadow:0 4px 15px #18385c0b;
-  transition:transform .2s,box-shadow .2s;
-}
-
-.card:hover {
-  transform:translateY(-4px);
-  box-shadow:0 8px 20px #18385c18;
-}
-
-.card-icon {
-  background:var(--pale);
-  padding:20px;
-  font-size:36px;
-}
-
-.card-content { padding:19px; }
-
-.card h3 {
-  color:var(--navy);
-  margin-bottom:7px;
-}
-
-.card p {
-  color:var(--muted);
-  font-size:14px;
-  margin-bottom:15px;
-}
-
-.tag {
-  display:inline-block;
-  color:var(--blue);
-  background:var(--pale);
-  border-radius:20px;
-  padding:4px 9px;
-  font-size:11px;
-  margin-bottom:10px;
-}
-
-.primary-btn,.secondary-btn {
-  border:0;
-  border-radius:6px;
-  padding:10px 15px;
-  cursor:pointer;
-  font-weight:bold;
-}
-
-.primary-btn {
-  background:var(--blue);
-  color:white;
-}
-
-.primary-btn:hover { background:var(--navy); }
-
-.secondary-btn {
-  background:var(--pale);
-  color:var(--navy);
-  border:1px solid var(--yellow);
-}
-
-.result-info {
-  color:var(--muted);
-  margin-bottom:15px;
-  font-size:13px;
-}
-
-.empty {
-  display:none;
-  padding:25px;
-  color:var(--muted);
-  text-align:center;
-  background:white;
-  border-radius:9px;
-}
-
-.detail {
-  display:none;
-  background:white;
-  padding:25px;
-  border-radius:11px;
-  border-top:4px solid var(--yellow);
-  margin-top:25px;
-  box-shadow:0 4px 15px #18385c12;
-}
-
-.detail h3 { color:var(--navy);margin-bottom:12px; }
-.detail h4 { color:var(--blue);margin:17px 0 6px; }
-.detail ul { padding-left:22px;margin:8px 0; }
-.detail p { margin:9px 0; }
-
-.notice {
-  background:#fff8e7;
-  border-left:4px solid var(--yellow);
-  padding:13px;
-  margin-top:17px;
-  border-radius:4px;
-  font-size:14px;
-}
-
-.soft-section {
-  background:var(--pale);
-  border-top:3px solid var(--yellow);
-  border-bottom:3px solid var(--yellow);
-}
-
-.tool-box {
-  background:white;
-  padding:23px;
-  border-radius:11px;
-  border:1px solid #dce5ef;
-  margin-bottom:20px;
-}
-
-.tool-box h3 { color:var(--navy);margin-bottom:12px; }
-
-.tool-box input,.tool-box select {
-  padding:12px;
-  border:1px solid #cbd5e1;
-  border-radius:7px;
-  width:100%;
-  margin:7px 0 13px;
-  background:white;
-}
-
-.glossary-list {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:10px;
-}
-
-.glossary-item {
-  background:white;
-  padding:14px;
-  border-radius:8px;
-  border-left:3px solid var(--yellow);
-}
-
-.glossary-item strong {
-  color:var(--blue);
-  display:block;
-}
-
-.quiz-question {
-  font-size:18px;
-  color:var(--navy);
-  font-weight:bold;
-  margin-bottom:16px;
-}
-
-.quiz-options {
-  display:grid;
-  gap:10px;
-}
-
-.quiz-options button {
-  background:#f4f7fb;
-  border:1px solid #dbe5f0;
-  padding:12px;
-  border-radius:7px;
-  text-align:left;
-  cursor:pointer;
-}
-
-.quiz-options button:hover {
-  border-color:var(--blue);
-  background:var(--pale);
-}
-
-.quiz-feedback {
-  margin-top:15px;
-  font-weight:bold;
-}
-
-footer {
-  background:var(--navy);
-  color:white;
-  text-align:center;
-  padding:30px 15px;
-  border-top:4px solid var(--yellow);
-}
-
-footer .logo { margin-bottom:8px; }
-
-footer p {
-  font-size:13px;
-  color:#d8eaff;
-}
-
-@media(max-width:650px) {
-  header { justify-content:center; }
-  nav { justify-content:center; }
-  .hero { padding:65px 6%; }
-  .section { padding:38px 6%; }
-  .section-heading h2 { font-size:23px; }
-}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{background:var(--navy);color:white;position:sticky;top:0;z-index:20;
+ border-bottom:4px solid var(--yellow);box-shadow:var(--shadow)}
+.nav{max-width:1200px;margin:auto;padding:13px 20px;
+ display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--yellow);font-size:30px}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;padding:8px 10px;border-radius:8px;font-size:13px}
+nav a:hover{background:#ffffff20}
+.hero{background:linear-gradient(125deg,#102f59,#2463a6);
+ color:white;padding:58px 20px 48px;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;height:4px;background:var(--yellow);width:28%;opacity:.9}
+.hero:before{top:25px;left:0}.hero:after{bottom:24px;right:0}
+.wrap{max-width:1200px;margin:auto;padding:0 20px}
+.hero h1{font-size:clamp(32px,6vw,55px);line-height:1.08;margin:0 0 15px}
+.hero p{max-width:680px;color:#e2edfa;font-size:17px}
+.hero-search{display:flex;gap:9px;max-width:680px;margin-top:25px}
+.hero-search input{flex:1;min-width:0;padding:15px;border:0;border-radius:10px}
+.btn{border:0;background:var(--yellow);color:#172b43;font-weight:800;
+ padding:12px 17px;border-radius:9px}
+.btn:hover{filter:brightness(.96)}
+.btn.blue{background:var(--blue);color:white}
+.btn.light{background:var(--pale);color:var(--navy)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-22px;position:relative}
+.stat{background:white;padding:18px;border-radius:13px;box-shadow:var(--shadow);text-align:center}
+.stat strong{display:block;color:var(--blue);font-size:25px}
+.stat span{font-size:13px;color:var(--muted)}
+section{padding:48px 0;scroll-margin-top:85px}
+.section-title{margin-bottom:22px}
+.section-title h2{font-size:28px;margin:0;color:var(--navy)}
+.section-title p{margin:5px 0;color:var(--muted)}
+.yellow-line{height:4px;width:75px;background:var(--yellow);border-radius:5px;margin-top:10px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.toolbar input,.toolbar select,.field{padding:12px;border:1px solid var(--line);
+ border-radius:9px;background:white;color:var(--ink)}
+.toolbar input{flex:1;min-width:190px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{border:1px solid var(--line);background:white;color:var(--navy);
+ padding:8px 13px;border-radius:30px;font-size:13px}
+.chip.active,.chip:hover{background:var(--navy);color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;
+ overflow:hidden;box-shadow:var(--shadow)}
+.card-body{padding:17px}
+.card h3{margin:5px 0 7px;color:var(--navy);font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.tag{display:inline-block;background:var(--pale);color:var(--blue);
+ border-radius:30px;padding:4px 9px;font-size:11px;font-weight:bold}
+.card button{margin-top:14px}
+.visual{height:155px;background:linear-gradient(135deg,#eaf2fa,#d6e5f5);
+ display:flex;align-items:center;justify-content:center;flex-direction:column;
+ color:var(--blue);gap:5px;text-align:center;padding:12px}
+.visual .symbol{font-size:45px}
+.visual small{font-weight:bold}
+.image-real{width:100%;height:155px;object-fit:cover;display:block}
+.empty{background:white;border:1px dashed #aabbd0;border-radius:12px;
+ padding:30px;text-align:center;color:var(--muted);grid-column:1/-1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;
+ padding:20px;box-shadow:var(--shadow)}
+.panel h3{color:var(--navy);margin-top:0}
+.lesson-detail{display:none;margin-top:20px;background:white;border:1px solid var(--line);
+ border-radius:14px;padding:22px;box-shadow:var(--shadow)}
+.lesson-detail.show{display:block}
+.lesson-detail h3{color:var(--navy)}
+.lesson-detail h4{margin-bottom:5px;color:var(--blue)}
+.lesson-detail p{color:#46566b}
+.glossary-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.glossary-item{background:white;border:1px solid var(--line);padding:14px;border-radius:10px}
+.glossary-item strong{color:var(--navy)}
+.quiz-option{display:block;width:100%;text-align:left;margin:9px 0;padding:12px;
+ background:white;border:1px solid var(--line);border-radius:9px;color:var(--ink)}
+.quiz-option:hover{border-color:var(--blue);background:var(--pale)}
+.quiz-option:disabled{cursor:default}
+.quiz-option.correct{background:#e2f5e9;border-color:#3b9b61}
+.quiz-option.wrong{background:#fff0ed;border-color:#d36b59}
+#quizFeedback{font-weight:bold;margin:12px 0}
+footer{background:#102f59;color:#dce8f5;padding:30px 20px;text-align:center;
+ border-top:4px solid var(--yellow)}
+footer strong{color:white}
+.modal-back{display:none;position:fixed;inset:0;background:#07182dcc;
+ z-index:50;align-items:center;justify-content:center;padding:15px}
+.modal-back.show{display:flex}
+.modal{background:white;border-radius:15px;padding:24px;max-width:650px;
+ width:100%;max-height:85vh;overflow:auto}
+.modal h2{color:var(--navy);margin-top:0}
+.close{float:right;border:0;background:var(--pale);padding:7px 11px;border-radius:8px}
+.note{background:#fff8df;border-left:4px solid var(--yellow);padding:13px;
+ border-radius:8px;color:#5d4a12;font-size:13px}
+.small{font-size:13px;color:var(--muted)}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}
+ .stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}
+ .glossary-list{grid-template-columns:1fr}.hero{padding-top:42px}
+ .hero-search{flex-direction:column}.nav{justify-content:center}
+ nav{justify-content:center}.logo{width:100%;text-align:center}}
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">Motor<span>Radiz</span> <span class="flower">✿</span></div>
+ <div class="nav">
+  <div class="logo">MotorRadiz <span>✿</span></div>
   <nav>
-    <a href="#inicio">Inicio</a>
-    <a href="#academia">Academia</a>
-    <a href="#diccionario">Diccionario</a>
-    <a href="#herramientas">Herramientas</a>
-    <a href="#examen">Examen</a>
+   <a href="#inicio">Inicio</a>
+   <a href="#biblioteca">Biblioteca</a>
+   <a href="#cursos">Cursos</a>
+   <a href="#glosario">Glosario</a>
+   <a href="#comparador">Comparador</a>
+   <a href="#quiz">Prueba</a>
   </nav>
+ </div>
 </header>
 
+<main>
 <section class="hero" id="inicio">
-  <h1>El mundo automotriz comienza aquí</h1>
-  <p>Aprende cómo funcionan los vehículos, descubre sus componentes, comprende la mecánica y explora la tecnología que mueve al mundo.</p>
-
-  <button onclick="document.getElementById('academia').scrollIntoView({behavior:'smooth'})">
-    Explorar academia
-  </button>
-
-  <div class="search-area">
-    <input id="globalSearch" type="search" placeholder="🔎 Busca motores, piezas, marcas, sistemas...">
-    <div class="search-hint">Busca cualquier tema dentro de nuestra biblioteca.</div>
+ <div class="wrap">
+  <span class="tag">ACADEMIA AUTOMOTRIZ</span>
+  <h1>Aprende cómo funciona<br>el mundo del motor.</h1>
+  <p>Descubre las piezas, sistemas y tecnologías que hacen funcionar los vehículos. Aprende mecánica desde cero con explicaciones sencillas.</p>
+  <div class="hero-search">
+   <input id="mainSearch" type="search" placeholder="Busca: pistón, frenos, alternador...">
+   <button class="btn" onclick="searchFromHero()">Buscar ahora</button>
   </div>
+ </div>
 </section>
 
-<div class="stats">
-  <div class="stat"><strong>12+</strong><span>Áreas de aprendizaje</span></div>
-  <div class="stat"><strong>40+</strong><span>Temas disponibles</span></div>
-  <div class="stat"><strong>3</strong><span>Niveles educativos</span></div>
-  <div class="stat"><strong>1</strong><span>Objetivo: aprender</span></div>
+<div class="wrap">
+ <div class="stats">
+  <div class="stat"><strong id="topicCount">30</strong><span>Temas de mecánica</span></div>
+  <div class="stat"><strong>7</strong><span>Áreas de aprendizaje</span></div>
+  <div class="stat"><strong>40</strong><span>Espacios para imágenes</span></div>
+  <div class="stat"><strong>100%</strong><span>Aprendizaje educativo</span></div>
+ </div>
 </div>
 
-<section class="section" id="academia">
-  <div class="section-heading">
-    <div class="yellow-line"></div>
-    <h2>Biblioteca automotriz</h2>
-    <span class="flower">✿</span>
+<section id="biblioteca">
+ <div class="wrap">
+  <div class="section-title">
+   <h2>Biblioteca automotriz</h2>
+   <p>Explora las piezas y aprende cuál es su función.</p>
+   <div class="yellow-line"></div>
   </div>
-  <p class="subtitle">Explora las diferentes áreas de la mecánica y tecnología automotriz.</p>
-
-  <div class="filters" id="filters">
-    <button class="active" data-filter="todos">Todos</button>
-    <button data-filter="motores">Motores</button>
-    <button data-filter="transmision">Transmisión</button>
-    <button data-filter="electricidad">Electricidad</button>
-    <button data-filter="sistemas">Sistemas</button>
-    <button data-filter="diagnostico">Diagnóstico</button>
-    <button data-filter="vehiculos">Vehículos</button>
-    <button data-filter="mantenimiento">Mantenimiento</button>
+  <div class="toolbar">
+   <input id="searchInput" type="search" placeholder="Buscar una pieza o sistema..." oninput="renderTopics()">
+   <select id="levelFilter" onchange="renderTopics()">
+    <option value="">Todos los niveles</option>
+    <option>Básico</option><option>Intermedio</option><option>Avanzado</option>
+   </select>
   </div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="topicGrid"></div>
+  <div class="lesson-detail" id="detail"></div>
+ </div>
+</section>
 
-  <p class="result-info" id="resultInfo"></p>
+<section id="cursos" style="background:#eaf2fa">
+ <div class="wrap">
+  <div class="section-title">
+   <h2>Rutas de aprendizaje</h2>
+   <p>Aprende por áreas y avanza a tu propio ritmo.</p>
+   <div class="yellow-line"></div>
+  </div>
   <div class="grid" id="courseGrid"></div>
-  <div class="empty" id="empty">No encontramos resultados. Prueba otra búsqueda.</div>
-
-  <div class="detail" id="detail">
-    <div id="detailContent"></div>
-    <button class="secondary-btn" onclick="closeDetail()">Cerrar tema</button>
-  </div>
+ </div>
 </section>
 
-<section class="section soft-section" id="diccionario">
-  <div class="section-heading">
-    <div class="yellow-line"></div>
-    <h2>Diccionario mecánico</h2>
+<section id="glosario">
+ <div class="wrap">
+  <div class="section-title">
+   <h2>Glosario mecánico</h2>
+   <p>Conoce el significado de palabras utilizadas en mecánica automotriz.</p>
+   <div class="yellow-line"></div>
   </div>
-  <p class="subtitle">Aprende el significado de términos utilizados en el mundo automotriz.</p>
-
-  <div class="tool-box">
-    <input type="search" id="dictionarySearch" placeholder="Buscar una palabra: pistón, torque, chasis...">
-    <div class="glossary-list" id="glossary"></div>
+  <div class="toolbar">
+   <input id="glossarySearch" placeholder="Buscar un término..." oninput="renderGlossary()">
   </div>
+  <div class="glossary-list" id="glossaryList"></div>
+ </div>
 </section>
 
-<section class="section" id="herramientas">
-  <div class="section-heading">
-    <div class="yellow-line"></div>
-    <h2>Centro de herramientas</h2>
+<section id="comparador" style="background:#eaf2fa">
+ <div class="wrap">
+  <div class="section-title">
+   <h2>Comparador de motores</h2>
+   <p>Observa algunas diferencias entre distintas arquitecturas de motor.</p>
+   <div class="yellow-line"></div>
   </div>
-  <p class="subtitle">Recursos educativos para comprender mejor los automóviles.</p>
-
-  <div class="tool-box">
-    <h3>🔍 Comparador educativo de motores</h3>
-    <p>Selecciona dos tipos de motores para conocer algunas de sus diferencias generales.</p>
-
-    <label for="engineA">Primer motor</label>
-    <select id="engineA">
-      <option value="gasolina">Gasolina</option>
-      <option value="diesel">Diésel</option>
-      <option value="electrico">Eléctrico</option>
-      <option value="hibrido">Híbrido</option>
-    </select>
-
-    <label for="engineB">Segundo motor</label>
-    <select id="engineB">
-      <option value="diesel">Diésel</option>
-      <option value="gasolina">Gasolina</option>
-      <option value="electrico">Eléctrico</option>
-      <option value="hibrido">Híbrido</option>
-    </select>
-
-    <button class="primary-btn" onclick="compareEngines()">Comparar motores</button>
-    <div class="detail" id="comparison" style="display:none"></div>
-  </div>
-
-  <div class="tool-box">
-    <h3>💡 Curiosidades automotrices</h3>
-    <p id="factText">¿Sabías que los primeros automóviles eran muy diferentes a los vehículos modernos?</p>
-    <button class="primary-btn" onclick="newFact()">Otra curiosidad</button>
-  </div>
-</section>
-
-<section class="section soft-section" id="examen">
-  <div class="section-heading">
-    <div class="yellow-line"></div>
-    <h2>Prueba tus conocimientos</h2>
-  </div>
-  <p class="subtitle">Responde preguntas y descubre cuánto sabes de mecánica.</p>
-
-  <div class="tool-box">
-    <div id="quiz">
-      <p class="quiz-question" id="question"></p>
-      <div class="quiz-options" id="options"></div>
-      <p class="quiz-feedback" id="feedback"></p>
-      <p id="score" style="margin-top:12px;color:#64748b"></p>
-      <button class="secondary-btn" id="nextQuestion" style="display:none" onclick="nextQuiz()">Siguiente pregunta</button>
+  <div class="panel">
+   <div class="two">
+    <div>
+     <label><strong>Primer motor</strong></label>
+     <select class="field" id="engineA" style="width:100%;margin-top:8px" onchange="compareEngines()">
+      <option value="linea">Motor en línea</option>
+      <option value="v">Motor en V</option>
+      <option value="boxer">Motor bóxer</option>
+      <option value="rotativo">Motor rotativo</option>
+     </select>
     </div>
+    <div>
+     <label><strong>Segundo motor</strong></label>
+     <select class="field" id="engineB" style="width:100%;margin-top:8px" onchange="compareEngines()">
+      <option value="v">Motor en V</option>
+      <option value="linea">Motor en línea</option>
+      <option value="boxer">Motor bóxer</option>
+      <option value="rotativo">Motor rotativo</option>
+     </select>
+    </div>
+   </div>
+   <div class="two" style="margin-top:20px">
+    <div class="panel" id="engineInfoA"></div>
+    <div class="panel" id="engineInfoB"></div>
+   </div>
+   <p class="small">La configuración por sí sola no determina la potencia ni el consumo: también influyen el diseño, la cilindrada, la alimentación y otros factores.</p>
   </div>
+ </div>
 </section>
 
-<section class="section">
-  <div class="section-heading">
-    <div class="yellow-line"></div>
-    <h2>Aprende por niveles</h2>
+<section id="galeria">
+ <div class="wrap">
+  <div class="section-title">
+   <h2>Galería de piezas</h2>
+   <p>40 espacios preparados para incorporar fotografías reales de componentes automotrices.</p>
+   <div class="yellow-line"></div>
   </div>
-  <p class="subtitle">Avanza paso a paso y construye tus conocimientos.</p>
-
-  <div class="grid">
-    <div class="card">
-      <div class="card-icon">🌱</div>
-      <div class="card-content">
-        <span class="tag">Nivel 1</span>
-        <h3>Principiante</h3>
-        <p>Conceptos básicos, nombres de piezas y funcionamiento general de los vehículos.</p>
-        <button class="primary-btn" onclick="showLevel('principiante')">Ver temas</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">⚙️</div>
-      <div class="card-content">
-        <span class="tag">Nivel 2</span>
-        <h3>Intermedio</h3>
-        <p>Comprende sistemas, componentes, síntomas y principios de diagnóstico.</p>
-        <button class="primary-btn" onclick="showLevel('intermedio')">Ver temas</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">🏁</div>
-      <div class="card-content">
-        <span class="tag">Nivel 3</span>
-        <h3>Avanzado</h3>
-        <p>Explora tecnologías, ingeniería, gestión electrónica y funcionamiento complejo.</p>
-        <button class="primary-btn" onclick="showLevel('avanzado')">Ver temas</button>
-      </div>
-    </div>
-  </div>
-  <div class="detail" id="levelDetail"></div>
+  <div class="grid" id="galleryGrid"></div>
+ </div>
 </section>
+
+<section id="quiz" style="background:#eaf2fa">
+ <div class="wrap">
+  <div class="section-title">
+   <h2>Prueba tus conocimientos</h2>
+   <p>Responde las preguntas y descubre cuánto has aprendido.</p>
+   <div class="yellow-line"></div>
+  </div>
+  <div class="panel" style="max-width:760px;margin:auto">
+   <div class="small" id="quizProgress">Pregunta 1 de 10</div>
+   <h3 id="quizQuestion">Pregunta</h3>
+   <div id="quizOptions"></div>
+   <div id="quizFeedback"></div>
+   <button class="btn blue" id="nextQuestion" onclick="nextQuiz()" disabled>Siguiente pregunta</button>
+   <div id="quizResult"></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="panel">
+   <h3>Dato automotriz del día</h3>
+   <p id="randomFact">Presiona el botón para descubrir un dato.</p>
+   <button class="btn" onclick="newFact()">Descubrir dato</button>
+  </div>
+  <div class="note" style="margin-top:18px">
+   <strong>Seguridad:</strong> MotorRadiz es una plataforma educativa. Los trabajos reales en frenos, combustible, sistemas eléctricos, vehículos elevados y otros componentes peligrosos deben ser realizados con supervisión y por personas capacitadas.
+  </div>
+ </div>
+</section>
+</main>
 
 <footer>
-  <div class="logo">Motor<span>Radiz</span> <span class="flower">✿</span></div>
-  <p>ACADEMIA Y ENCICLOPEDIA AUTOMOTRIZ</p>
-  <p>Aprende. Comprende. Descubre.</p>
-  <p style="margin-top:12px">© 2026 MotorRadiz. Proyecto educativo.</p>
+ <div class="logo">MotorRadiz <span>✿</span></div>
+ <p>Aprender mecánica es comprender cómo funciona el mundo.</p>
+ <p class="small">Proyecto educativo independiente · MotorRadiz</p>
 </footer>
 
+<div class="modal-back" id="modal" onclick="if(event.target.id==='modal')closeModal()">
+ <div class="modal">
+  <button class="close" onclick="closeModal()">Cerrar ✕</button>
+  <div id="modalContent"></div>
+ </div>
+</div>
+
 <script>
-const courses = [
-{
- title:"El motor de combustión",
- icon:"⚙️",category:"motores",level:"Principiante",
- description:"Descubre cómo el motor transforma la energía en movimiento.",
- keywords:"piston cilindro biela cigüeñal valvulas gasolina combustion",
- content:`
- <h3>⚙️ El motor de combustión</h3>
- <p>Es una máquina que transforma la energía liberada por el combustible en movimiento mecánico.</p>
- <h4>Componentes principales</h4>
- <ul>
- <li><b>Pistón:</b> se desplaza dentro del cilindro.</li>
- <li><b>Cilindro:</b> espacio donde se mueve el pistón.</li>
- <li><b>Biela:</b> conecta el pistón con el cigüeñal.</li>
- <li><b>Cigüeñal:</b> convierte el movimiento alternativo en rotación.</li>
- <li><b>Válvulas:</b> controlan el intercambio de gases.</li>
- <li><b>Árbol de levas:</b> coordina la apertura y cierre de válvulas.</li>
- </ul>
- <h4>Los cuatro tiempos</h4>
- <ol><li>Admisión.</li><li>Compresión.</li><li>Expansión o combustión.</li><li>Escape.</li></ol>
- <p class="notice">No todos los motores funcionan igual. Los motores eléctricos, por ejemplo, no utilizan combustión interna.</p>`
-},
-{
- title:"Motores diésel",
- icon:"🚛",category:"motores",level:"Intermedio",
- description:"Conoce las características del encendido por compresión.",
- keywords:"diesel combustible inyeccion compresion camion",
- content:`
- <h3>🚛 Motores diésel</h3>
- <p>En un motor diésel, el combustible se enciende gracias a las condiciones de alta temperatura generadas al comprimir el aire dentro del cilindro.</p>
- <h4>Características</h4>
- <ul><li>Encendido por compresión.</li><li>Utiliza inyección de combustible.</li><li>Es común en camiones y maquinaria.</li><li>Puede ofrecer un alto par motor a bajas revoluciones.</li></ul>
- <h4>Componentes relacionados</h4>
- <p>Inyectores, bomba de combustible, turbocompresor y sistema de admisión.</p>`
-},
-{
- title:"Motores de gasolina",
- icon:"🏎️",category:"motores",level:"Principiante",
- description:"Aprende cómo funciona la combustión en motores de gasolina.",
- keywords:"gasolina bujias chispa inyeccion cilindro",
- content:`
- <h3>🏎️ Motores de gasolina</h3>
- <p>En muchos motores de gasolina, una bujía produce la chispa que inicia la combustión de la mezcla de aire y combustible.</p>
- <h4>Elementos importantes</h4>
- <ul><li>Bujías.</li><li>Bobinas de encendido.</li><li>Inyectores.</li><li>Admisión de aire.</li><li>Sistema de escape.</li></ul>
- <p>Son comunes en automóviles particulares y vehículos deportivos.</p>`
-},
-{
- title:"Motores V6 y V8",
- icon:"🔩",category:"motores",level:"Intermedio",
- description:"Descubre las configuraciones de cilindros en forma de V.",
- keywords:"v6 v8 cilindros configuracion motor deportivo",
- content:`
- <h3>🔩 Motores V6 y V8</h3>
- <p>La letra V describe la disposición de dos bancadas de cilindros formando un ángulo.</p>
- <ul><li><b>V6:</b> tiene seis cilindros.</li><li><b>V8:</b> tiene ocho cilindros.</li></ul>
- <p>El tamaño, la potencia y el consumo dependen también del diseño, la cilindrada, la tecnología y la calibración del motor.</p>`
-},
-{
- title:"Turbocompresores",
- icon:"🌪️",category:"motores",level:"Intermedio",
- description:"Comprende cómo un turbo aprovecha los gases de escape.",
- keywords:"turbo turbocompresor presion aire potencia",
- content:`
- <h3>🌪️ Turbocompresores</h3>
- <p>Un turbocompresor utiliza la energía de los gases de escape para mover una turbina conectada a un compresor.</p>
- <h4>¿Qué consigue?</h4>
- <p>Introduce aire a mayor presión en el motor, permitiendo que entre más oxígeno para la combustión.</p>
- <p>El sistema requiere control de temperatura, lubricación y presión.</p>`
-},
-{
- title:"Transmisión manual",
- icon:"⚙️",category:"transmision",level:"Principiante",
- description:"Conoce cómo se transmite la fuerza mediante engranajes.",
- keywords:"caja cambios manual embrague velocidades engranajes",
- content:`
- <h3>⚙️ Transmisión manual</h3>
- <p>La transmisión manual permite seleccionar diferentes relaciones de engranajes.</p>
- <h4>Partes principales</h4>
- <ul><li>Embrague.</li><li>Engranajes.</li><li>Ejes.</li><li>Selector de cambios.</li></ul>
- <p>Las diferentes relaciones permiten adaptar la velocidad de giro y el par que llega a las ruedas.</p>`
-},
-{
- title:"Transmisión automática",
- icon:"🚘",category:"transmision",level:"Intermedio",
- description:"Aprende los principios de las cajas automáticas.",
- keywords:"automatica caja cambios convertidor torque",
- content:`
- <h3>🚘 Transmisión automática</h3>
- <p>Una transmisión automática selecciona las relaciones de marcha sin que el conductor tenga que accionar manualmente un embrague convencional.</p>
- <h4>Tipos conocidos</h4>
- <ul><li>Automática tradicional.</li><li>CVT.</li><li>Doble embrague.</li></ul>
- <p>Cada diseño utiliza mecanismos y controles diferentes.</p>`
-},
-{
- title:"Diferencial",
- icon:"🔧",category:"transmision",level:"Intermedio",
- description:"Descubre por qué las ruedas necesitan girar a distintas velocidades.",
- keywords:"diferencial eje ruedas transmision",
- content:`
- <h3>🔧 El diferencial</h3>
- <p>El diferencial permite que las ruedas motrices de un mismo eje giren a velocidades diferentes, algo importante al tomar curvas.</p>
- <p>También transmite fuerza desde la transmisión hacia las ruedas motrices.</p>`
-},
-{
- title:"Sistema eléctrico",
- icon:"🔋",category:"electricidad",level:"Principiante",
- description:"Comprende cómo se distribuye la electricidad en un vehículo.",
- keywords:"electricidad bateria alternador fusibles cables",
- content:`
- <h3>🔋 Sistema eléctrico</h3>
- <p>Alimenta distintos equipos y sistemas del vehículo.</p>
- <h4>Componentes</h4>
- <ul><li><b>Batería:</b> almacena energía.</li><li><b>Alternador:</b> produce electricidad con el motor en marcha.</li><li><b>Fusibles:</b> protegen circuitos.</li><li><b>Cableado:</b> conecta los componentes.</li></ul>
- <p class="notice">La electricidad automotriz puede causar daños. Las intervenciones eléctricas deben realizarlas personas capacitadas.</p>`
-},
-{
- title:"Batería automotriz",
- icon:"🔋",category:"electricidad",level:"Principiante",
- description:"Conoce la función de la batería y sus características.",
- keywords:"bateria voltaje amperios arranque",
- content:`
- <h3>🔋 Batería automotriz</h3>
- <p>La batería almacena energía eléctrica para ayudar a arrancar el vehículo y alimentar sistemas cuando corresponde.</p>
- <h4>Co
+const topics=[
+{id:1,name:"Motor de combustión",cat:"Motores",level:"Básico",icon:"⚙️",desc:"Es la máquina que transforma la energía del combustible en movimiento.",function:"Produce la fuerza que permite mover el vehículo.",details:"En un motor de combustión, una mezcla de aire y combustible libera energía dentro de los cilindros. Esa energía mueve los pistones y se transmite hacia el sistema de transmisión.",keywords:"motor combustión cilindros energía"},
+{id:2,name:"Pistón",cat:"Motores",level:"Básico",icon:"🔩",desc:"Pieza móvil que se desplaza dentro del cilindro.",function:"Recibe la presión de la combustión y transmite fuerza a la biela.",details:"El pistón sube y baja dentro del cilindro. Sus movimientos forman parte del ciclo de funcionamiento del motor. Los anillos ayudan a sellar la cámara y controlar el aceite.",keywords:"piston pistones cilindro anillos"},
+{id:3,name:"Cigüeñal",cat:"Motores",level:"Intermedio",icon:"⚙️",desc:"Eje que transforma el movimiento de los pistones en giro.",function:"Convierte el movimiento alternativo en movimiento rotatorio.",details:"Las bielas transmiten el movimiento de los pistones al cigüeñal. Este gira y entrega movimiento al resto del sistema mecánico.",keywords:"cigueñal eje giro"},
+{id:4,name:"Biela",cat:"Motores",level:"Intermedio",icon:"🔧",desc:"Une el pistón con el cigüeñal.",function:"Transmite el movimiento y las fuerzas entre ambas piezas.",details:"La biela conecta el pistón con el cigüeñal. Su diseño debe soportar esfuerzos importantes durante el funcionamiento del motor.",keywords:"biela piston cigüeñal"},
+{id:5,name:"Culata",cat:"Motores",level:"Intermedio",icon:"🧱",desc:"Parte superior del motor que cierra los cilindros.",function:"Aloja componentes como válvulas y conductos.",details:"La culata forma parte de la cámara de combustión y puede contener válvulas, árbol de levas, bujías o inyectores, según el diseño.",keywords:"culata cabeza motor valvulas"},
+{id:6,name:"Árbol de levas",cat:"Motores",level:"Avanzado",icon:"⚙️",desc:"Eje con levas que controla el movimiento de las válvulas.",function:"Coordina la apertura y cierre de las válvulas.",details:"Las levas actúan sobre el mecanismo de distribución para permitir la entrada de aire y la salida de gases en el momento adecuado.",keywords:"arbol levas distribucion"},
+{id:7,name:"Válvulas",cat:"Motores",level:"Intermedio",icon:"🔩",desc:"Componentes que permiten o bloquean el paso de gases.",function:"Controlan la entrada de aire y la salida de gases del cilindro.",details:"En muchos motores existen válvulas de admisión y de escape. Su sincronización es esencial para el funcionamiento correcto.",keywords:"valvulas admision escape"},
+{id:8,name:"Bujía",cat:"Motores",level:"Básico",icon:"⚡",desc:"Componente de encendido de los motores de gasolina.",function:"Produce una chispa para iniciar la combustión.",details:"La bujía genera una chispa eléctrica dentro de la cámara de combustión. Los motores diésel utilizan otro principio de encendido.",keywords:"bujia chispa encendido gasolina"},
+{id:9,name:"Turboalimentador",cat:"Motores",level:"Avanzado",icon:"💨",desc:"Sistema que utiliza los gases de escape para impulsar una turbina.",function:"Ayuda a introducir más aire en el motor.",details:"El turbo utiliza una turbina conectada a un compresor. Al aumentar la cantidad de aire disponible, puede permitir que el motor produzca más potencia.",keywords:"turbo turboalimentador turbina"},
+{id:10,name:"Radiador",cat:"Sistemas",level:"Básico",icon:"🌡️",desc:"Intercambiador de calor del sistema de refrigeración.",function:"Ayuda a disipar el calor del refrigerante.",details:"El refrigerante circula por el radiador y transfiere calor al aire. Así se ayuda a mantener la temperatura de funcionamiento del motor.",keywords:"radiador refrigeracion temperatura"},
+{id:11,name:"Bomba de agua",cat:"Sistemas",level:"Intermedio",icon:"💧",desc:"Componente del circuito de refrigeración.",function:"Hace circular el refrigerante por el sistema.",details:"La bomba impulsa el refrigerante entre el motor y el radiador. Su funcionamiento contribuye a controlar la temperatura.",keywords:"bomba agua refrigerante"},
+{id:12,name:"Termostato",cat:"Sistemas",level:"Intermedio",icon:"🌡️",desc:"Válvula sensible a la temperatura.",function:"Regula el paso del refrigerante según la temperatura.",details:"Permite que el motor alcance y mantenga su rango de temperatura de funcionamiento. No es simplemente un interruptor de encendido.",keywords:"termostato temperatura refrigeracion"},
+{id:13,name:"Filtro de aceite",cat:"Mantenimiento",level:"Básico",icon:"🛢️",desc:"Elemento que retiene partículas presentes en el aceite.",function:"Ayuda a mantener limpio el aceite lubricante.",details:"El filtro retiene contaminantes que circulan con el aceite. Debe sustituirse de acuerdo con las especificaciones del fabricante.",keywords:"filtro aceite lubricacion"},
+{id:14,name:"Bomba de aceite",cat:"Mantenimiento",level:"Intermedio",icon:"🛢️",desc:"Componente del sistema de lubricación.",function:"Impulsa el aceite por los conductos del motor.",details:"El aceite forma una película lubricante entre piezas móviles y ayuda a reducir el desgaste. La bomba mantiene su circulación.",keywords:"bomba aceite lubricacion"},
+{id:15,name:"Filtro de aire",cat:"Mantenimiento",level:"Básico",icon:"🌬️",desc:"Elemento filtrante del sistema de admisión.",function:"Retiene polvo y partículas del aire que entra al motor.",details:"Un filtro adecuado ayuda a proteger el motor y a mantener un flujo de aire correcto.",keywords:"filtro aire admision"},
+{id:16,name:"Inyectores",cat:"Sistemas",level:"Intermedio",icon:"💦",desc:"Componentes que dosifican el combustible.",function:"Introducen combustible en el motor de forma controlada.",details:"Los inyectores trabajan con el sistema de gestión del motor. Su diseño y presión de trabajo varían según el tipo de combustible y tecnología.",keywords:"inyectores inyeccion combustible"},
+{id:17,name:"Alternador",cat:"Electricidad",level:"Básico",icon:"🔋",desc:"Generador eléctrico accionado por el motor.",function:"Produce electricidad y ayuda a recargar la batería.",details:"Cuando el motor funciona, el alternador genera energía eléctrica para alimentar sistemas del vehículo y mantener la batería cargada.",keywords:"alternador electricidad bateria"},
+{id:18,name:"Batería",cat:"Electricidad",level:"Básico",icon:"🔋",desc:"Dispositivo que almacena energía eléctrica.",function:"Alimenta los sistemas eléctricos y ayuda al arranque.",details:"La batería proporciona energía cuando el motor está apagado y suministra una corriente importante durante el arranque.",keywords:"bateria acumulador electricidad"},
+{id:19,name:"Motor de arranque",cat:"Electricidad",level:"Intermedio",icon:"⚡",desc:"Motor eléctrico que inicia el giro del motor principal.",function:"Hace girar el motor para comenzar su funcionamiento.",details:"Al accionar el sistema de arranque, este motor eléctrico transmite movimiento al volante del motor.",keywords:"motor arranque starter"},
+{id:20,name:"Fusibles",cat:"Electricidad",level:"Básico",icon:"🔌",desc:"Elementos de protección de los circuitos eléctricos.",function:"Interrumpen el circuito cuando la corriente supera su límite previsto.",details:"Cada fusible tiene una capacidad determinada. Sustituirlo por uno inadecuado puede comprometer la protección eléctrica.",keywords:"fusibles electricidad proteccion"},
+{id:21,name:"Transmisión",cat:"Transmisión",level:"Básico",icon:"⚙️",
