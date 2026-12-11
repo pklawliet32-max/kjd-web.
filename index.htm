@@ -3,408 +3,356 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123B70">
 <title>MotorRadiz | Academia Automotriz</title>
 <style>
-:root {
-  --navy:#123B70;
-  --blue:#2463A6;
-  --light:#5B9BD5;
-  --pale:#EAF2FA;
-  --yellow:#F4C542;
-  --white:#fff;
-  --text:#203047;
+:root{
+ --navy:#123B70;--blue:#2463A6;--light:#5B9BD5;
+ --pale:#EAF2FA;--yellow:#F4C542;--white:#fff;
+ --text:#24364b;--muted:#657991;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f4f7fb;
-  color:var(--text);
-}
-header{
-  background:var(--navy);
-  color:white;
-  padding:25px 6%;
-  border-bottom:5px solid var(--yellow);
-}
-.brand{font-size:28px;font-weight:bold}
-.flower{color:var(--yellow);font-size:30px}
-header p{margin:8px 0 0;color:#dceaff}
-nav{
-  background:white;
-  padding:12px 5%;
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  position:sticky;
-  top:0;
-  z-index:5;
-  box-shadow:0 2px 8px #0001;
-}
-nav a{
-  color:var(--navy);
-  text-decoration:none;
-  font-weight:bold;
-  padding:8px;
-}
-nav a:hover{color:var(--blue)}
-.container{max-width:1100px;margin:auto;padding:25px 16px}
-.hero{
-  background:linear-gradient(120deg,#123B70,#2463A6);
-  color:white;
-  padding:35px 25px;
-  border-radius:15px;
-  border-bottom:5px solid var(--yellow);
-}
-.hero h1{font-size:30px;margin-top:0}
-.search{
-  display:flex;
-  gap:8px;
-  margin-top:20px;
-  flex-wrap:wrap;
-}
-input,select{
-  padding:13px;
-  border:1px solid #cbd6e3;
-  border-radius:9px;
-  font-size:16px;
-}
-.search input{flex:1;min-width:190px}
-button{
-  background:var(--blue);
-  color:white;
-  border:0;
-  border-radius:8px;
-  padding:12px 16px;
-  cursor:pointer;
-  font-weight:bold;
-}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f4f7fb;color:var(--text);font-family:Arial,sans-serif}
+header{background:var(--navy);color:white;padding:24px 6%;border-bottom:5px solid var(--yellow)}
+.brand{font-size:29px;font-weight:800}
+.flower{color:var(--yellow);font-size:32px}
+header p{margin:7px 0 0;color:#dceaff}
+nav{position:sticky;top:0;z-index:10;background:white;display:flex;gap:8px;overflow-x:auto;padding:12px 4%;box-shadow:0 2px 9px #0001}
+nav a{white-space:nowrap;text-decoration:none;color:var(--navy);font-weight:bold;padding:8px}
+nav a:hover{color:var(--light)}
+.container{max-width:1100px;margin:auto;padding:22px 16px}
+.hero{background:linear-gradient(120deg,#123B70,#2463A6);color:white;padding:30px 22px;border-radius:15px;border-bottom:5px solid var(--yellow)}
+.hero h1{font-size:29px;margin:0 0 12px}
+.hero p{line-height:1.5}
+.search{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+input,select{font-size:16px;padding:13px;border:1px solid #cbd6e3;border-radius:9px;background:white;color:var(--text)}
+.search input{flex:1;min-width:180px}
+button{border:0;border-radius:9px;background:var(--blue);color:white;padding:12px 16px;font-weight:bold;font-size:15px;cursor:pointer}
 button:hover{background:var(--navy)}
-section{margin-top:35px}
+section{margin-top:36px;scroll-margin-top:70px}
 h2{color:var(--navy);border-bottom:3px solid var(--yellow);padding-bottom:10px}
+.intro{color:var(--muted);line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px}
+.card{background:white;padding:18px;border-radius:12px;border:1px solid #e2eaf3;box-shadow:0 3px 12px #18375b0d}
+.card h3{margin-top:0;color:var(--blue)}
+.answer{background:var(--pale);border-left:4px solid var(--yellow);padding:13px;border-radius:7px;line-height:1.6;margin-top:12px}
+.tag{font-size:12px;color:var(--muted);font-weight:bold;text-transform:uppercase}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
 .filters button{background:#dceafa;color:var(--navy)}
 .filters button.active{background:var(--navy);color:white}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-  gap:15px;
-}
-.card{
-  background:white;
-  padding:18px;
-  border-radius:12px;
-  box-shadow:0 3px 12px #18375b12;
-  border:1px solid #e1e9f2;
-}
-.card h3{color:var(--blue);margin-top:0}
-.answer{
-  background:var(--pale);
-  border-left:4px solid var(--yellow);
-  padding:14px;
-  border-radius:7px;
-  margin-top:12px;
-  line-height:1.6;
-}
-.tag{
-  color:#55718f;
-  font-size:12px;
-  font-weight:bold;
-  text-transform:uppercase;
-}
-.question{
-  cursor:pointer;
-  border:0;
-  background:transparent;
-  color:var(--navy);
-  padding:0;
-  text-align:left;
-  font-size:17px;
-  width:100%;
-}
-.question:hover{color:var(--blue)}
-.hidden{display:none}
-#results{margin-top:20px}
-.term{padding:12px 0;border-bottom:1px solid #e2e9f0}
-.term strong{color:var(--blue)}
-.lesson{line-height:1.7}
-.gallery{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
-  gap:10px;
-}
-.photo{
-  min-height:110px;
-  background:#e5edf7;
-  border:2px dashed #9bb4d1;
-  border-radius:9px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:#59728e;
-  text-align:center;
-  padding:10px;
-}
-footer{
-  margin-top:50px;
-  padding:25px;
-  text-align:center;
-  background:var(--navy);
-  color:white;
-}
-.small{font-size:13px;color:#657b93}
+.result-card{margin-bottom:12px}
+.result-card h3{margin:8px 0}
+.result-card p{line-height:1.6}
+.field{width:100%;margin:8px 0 14px}
+.notice{padding:13px;background:#fff8df;border-left:4px solid var(--yellow);border-radius:8px;line-height:1.5}
+.term{padding:13px 0;border-bottom:1px solid #e3eaf2;line-height:1.5}
+.term strong{color:var(--blue);font-size:17px}
+.lesson{line-height:1.65}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}
+.photo{min-height:105px;border:2px dashed #a6bad1;background:#eaf1f8;border-radius:9px;display:grid;place-items:center;text-align:center;padding:8px;color:#617993}
+footer{margin-top:45px;background:var(--navy);color:white;text-align:center;padding:25px}
+.small{font-size:13px;color:var(--muted)}
+footer .small{color:#dceaff}
+hr{border:0;border-top:1px solid #dce5ef;margin:14px 0}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="brand">MotorRadiz <span class="flower">✿</span></div>
-  <p>Academia y enciclopedia del mundo automotriz</p>
+ <div class="brand">MotorRadiz <span class="flower">✿</span></div>
+ <p>Academia y enciclopedia del mundo automotriz</p>
 </header>
 
 <nav>
-  <a href="#inicio">Inicio</a>
-  <a href="#biblioteca">Biblioteca</a>
-  <a href="#cursos">Cursos</a>
-  <a href="#diccionario">Diccionario</a>
-  <a href="#comparador">Comparador</a>
-  <a href="#quiz">Examen</a>
-  <a href="#galeria">Galería</a>
+ <a href="#inicio">Inicio</a>
+ <a href="#preguntas">Preguntas</a>
+ <a href="#biblioteca">Biblioteca</a>
+ <a href="#cursos">Cursos</a>
+ <a href="#diccionario">Diccionario</a>
+ <a href="#comparador">Comparador</a>
+ <a href="#examen">Examen</a>
+ <a href="#galeria">Galería</a>
 </nav>
 
 <main class="container">
 
 <div class="hero" id="inicio">
-  <h1>Aprende cómo funciona el mundo automotriz</h1>
-  <p>Encuentra explicaciones, conceptos, preguntas y respuestas de mecánica.</p>
-  <div class="search">
-    <input id="searchInput" placeholder="Ejemplo: ¿Qué hace el pistón?">
-    <button onclick="searchKnowledge()">Buscar</button>
-  </div>
-  <p class="small" style="color:#e3edfa">Prueba con: motor, pistón, aceite, frenos, batería o transmisión.</p>
+ <h1>Explora el mundo de la mecánica</h1>
+ <p>Busca preguntas, descubre respuestas y aprende cómo funcionan los componentes de un automóvil.</p>
+ <div class="search">
+  <input id="mainSearch" type="search" placeholder="Ejemplo: ¿Para qué sirve el pistón?">
+  <button onclick="searchAll()">Buscar</button>
+ </div>
+ <p class="small" style="color:#e1edfa">Prueba: pistón, motor, frenos, batería, aceite, radiador...</p>
 </div>
 
+<section id="preguntas">
+ <h2>Preguntas y respuestas</h2>
+ <p class="intro">Selecciona una pregunta para consultar su explicación.</p>
+ <div class="search">
+  <input id="questionSearch" type="search" placeholder="Buscar una pregunta...">
+  <button onclick="searchQuestions()">Consultar</button>
+ </div>
+ <div id="questionResults"></div>
+</section>
+
 <section id="biblioteca">
-  <h2>Biblioteca de preguntas y respuestas</h2>
-  <p>Selecciona una categoría o busca una explicación.</p>
-  <div class="filters" id="filters"></div>
-  <div id="results" class="grid"></div>
+ <h2>Biblioteca automotriz</h2>
+ <p class="intro">Explora los temas organizados por categoría.</p>
+ <div id="filters" class="filters"></div>
+ <div id="libraryResults" class="grid"></div>
 </section>
 
 <section id="cursos">
-  <h2>Academia: lecciones básicas</h2>
-  <div class="grid">
-    <article class="card lesson">
-      <h3>1. Introducción al motor</h3>
-      Un motor transforma energía en movimiento. En un motor de combustión, el combustible y el aire permiten generar energía que mueve los componentes internos.
-    </article>
-    <article class="card lesson">
-      <h3>2. Sistema de lubricación</h3>
-      El aceite reduce la fricción entre piezas móviles, ayuda a controlar la temperatura y transporta partículas hacia el filtro.
-    </article>
-    <article class="card lesson">
-      <h3>3. Sistema de refrigeración</h3>
-      Ayuda a mantener el motor dentro de un rango adecuado de temperatura mediante refrigerante, radiador y otros componentes.
-    </article>
-    <article class="card lesson">
-      <h3>4. Sistema eléctrico</h3>
-      La batería, el alternador, los cables y otros componentes suministran y distribuyen energía eléctrica.
-    </article>
-    <article class="card lesson">
-      <h3>5. Transmisión</h3>
-      Transfiere la potencia del motor hacia las ruedas y permite adaptar la velocidad y la fuerza.
-    </article>
-    <article class="card lesson">
-      <h3>6. Suspensión</h3>
-      Ayuda a mantener el contacto de las ruedas con el suelo y absorbe las irregularidades del camino.
-    </article>
-  </div>
+ <h2>Academia: cursos básicos</h2>
+ <div class="grid">
+  <article class="card lesson">
+   <h3>1. El motor</h3>
+   Un motor transforma energía en movimiento. Los motores de combustión utilizan combustible y aire; los eléctricos utilizan energía eléctrica.
+  </article>
+  <article class="card lesson">
+   <h3>2. Lubricación</h3>
+   El aceite reduce la fricción entre piezas, ayuda a controlar la temperatura y transporta contaminantes hacia el filtro.
+  </article>
+  <article class="card lesson">
+   <h3>3. Refrigeración</h3>
+   El sistema de refrigeración ayuda a mantener una temperatura adecuada mediante refrigerante, radiador y otros componentes.
+  </article>
+  <article class="card lesson">
+   <h3>4. Electricidad</h3>
+   La batería, el alternador, los sensores y los circuitos eléctricos permiten alimentar y controlar diferentes sistemas.
+  </article>
+  <article class="card lesson">
+   <h3>5. Transmisión</h3>
+   Lleva la potencia del motor hacia las ruedas y adapta la relación entre velocidad y fuerza.
+  </article>
+  <article class="card lesson">
+   <h3>6. Suspensión</h3>
+   Ayuda a mantener las ruedas en contacto con el suelo y a absorber las irregularidades del camino.
+  </article>
+  <article class="card lesson">
+   <h3>7. Frenos</h3>
+   El sistema de frenos reduce la velocidad del vehículo mediante la fricción y otros mecanismos de control.
+  </article>
+  <article class="card lesson">
+   <h3>8. Alimentación</h3>
+   El sistema de alimentación almacena, filtra y suministra combustible al motor.
+  </article>
+ </div>
 </section>
 
 <section id="diccionario">
-  <h2>Diccionario automotriz</h2>
-  <input id="dictSearch" placeholder="Buscar una palabra..." oninput="renderDictionary()" style="width:100%">
-  <div id="dictionary" class="card" style="margin-top:15px"></div>
+ <h2>Diccionario automotriz</h2>
+ <p class="intro">Busca palabras técnicas y descubre su significado.</p>
+ <input class="field" id="dictSearch" type="search" placeholder="Ejemplo: pistón, cigüeñal, alternador...">
+ <div id="dictionary" class="card"></div>
 </section>
 
 <section id="comparador">
-  <h2>Comparador de motores</h2>
-  <div class="card">
-    <p>Selecciona dos tipos de motores para conocer sus diferencias.</p>
-    <div class="grid">
-      <select id="engineA">
-        <option value="gasolina">Gasolina</option>
-        <option value="diesel">Diésel</option>
-        <option value="electrico">Eléctrico</option>
-        <option value="hibrido">Híbrido</option>
-      </select>
-      <select id="engineB">
-        <option value="diesel">Diésel</option>
-        <option value="gasolina">Gasolina</option>
-        <option value="electrico">Eléctrico</option>
-        <option value="hibrido">Híbrido</option>
-      </select>
-    </div>
-    <button onclick="compareEngines()" style="margin-top:12px">Comparar</button>
-    <div id="comparison" class="answer">Aquí aparecerá la comparación.</div>
+ <h2>Comparador de motores</h2>
+ <div class="card">
+  <p>Selecciona dos tipos de motor.</p>
+  <div class="grid">
+   <select id="engineA" class="field">
+    <option value="gasolina">Gasolina</option>
+    <option value="diesel">Diésel</option>
+    <option value="electrico">Eléctrico</option>
+    <option value="hibrido">Híbrido</option>
+   </select>
+   <select id="engineB" class="field">
+    <option value="diesel">Diésel</option>
+    <option value="gasolina">Gasolina</option>
+    <option value="electrico">Eléctrico</option>
+    <option value="hibrido">Híbrido</option>
+   </select>
   </div>
+  <button onclick="compareEngines()">Comparar motores</button>
+  <div id="comparison" class="answer">Aquí aparecerán las diferencias.</div>
+ </div>
 </section>
 
-<section id="quiz">
-  <h2>Prueba tus conocimientos</h2>
-  <div class="card">
-    <div id="quizArea"></div>
-    <button onclick="nextQuestion()" id="nextButton">Comenzar examen</button>
-    <p id="score"></p>
-  </div>
+<section id="examen">
+ <h2>Examen de mecánica</h2>
+ <div class="card">
+  <div id="quizArea">Presiona comenzar para iniciar el examen de conocimientos.</div>
+  <button id="quizButton" onclick="nextQuestion()">Comenzar examen</button>
+  <p id="quizScore"></p>
+ </div>
 </section>
 
 <section id="galeria">
-  <h2>Galería automotriz</h2>
-  <p>40 espacios preparados para agregar fotografías de piezas, motores y vehículos.</p>
-  <div class="gallery" id="gallery"></div>
+ <h2>Galería automotriz</h2>
+ <p class="intro">Espacios preparados para incorporar fotografías reales de componentes y vehículos.</p>
+ <div id="gallery" class="gallery"></div>
 </section>
 
 </main>
 
 <footer>
-  <strong>MotorRadiz <span class="flower">✿</span></strong>
-  <p>Aprender mecánica es comprender cómo funciona el movimiento.</p>
-  <p class="small" style="color:#dceaff">Contenido educativo. Las reparaciones deben realizarse con supervisión y medidas de seguridad.</p>
+ <strong>MotorRadiz <span class="flower">✿</span></strong>
+ <p>Aprender mecánica es comprender cómo funciona el movimiento.</p>
+ <p class="small">Material educativo. Las reparaciones deben realizarse con supervisión y medidas de seguridad.</p>
 </footer>
 
 <script>
-const knowledge = [
-{c:"Motor",q:"¿Qué es un motor?",k:"motor funcionamiento automóvil",a:"Es una máquina que transforma energía en movimiento. En un automóvil puede funcionar mediante combustión interna o energía eléctrica."},
-{c:"Motor",q:"¿Qué función cumple el pistón?",k:"piston cilindro movimiento",a:"Se desplaza dentro del cilindro y transmite la fuerza generada durante la combustión hacia la biela."},
-{c:"Motor",q:"¿Qué es un cilindro?",k:"cilindro motor",a:"Es una cámara cilíndrica donde se desplaza el pistón. Forma parte fundamental del motor de combustión."},
-{c:"Motor",q:"¿Qué función tiene la biela?",k:"biela piston cigüeñal",a:"Conecta el pistón con el cigüeñal y transmite el movimiento entre ambos."},
-{c:"Motor",q:"¿Qué hace el cigüeñal?",k:"cigueñal movimiento motor",a:"Convierte el movimiento alternativo de los pistones en movimiento giratorio."},
-{c:"Motor",q:"¿Qué es la culata?",k:"culata cabeza motor",a:"Es la parte que cierra la zona superior de los cilindros. Puede alojar válvulas, conductos y otros componentes."},
-{c:"Motor",q:"¿Qué hacen las válvulas?",k:"valvulas admision escape",a:"Controlan la entrada de aire o mezcla y la salida de gases del cilindro."},
-{c:"Motor",q:"¿Qué es el árbol de levas?",k:"arbol levas valvulas",a:"Es un eje que acciona las válvulas en el momento adecuado."},
-{c:"Motor",q:"¿Qué es la cilindrada?",k:"cilindrada volumen motor",a:"Es el volumen total que desplazan los pistones dentro de los cilindros. Normalmente se expresa en centímetros cúbicos o litros."},
-{c:"Motor",q:"¿Qué significa RPM?",k:"rpm revoluciones motor",a:"Significa revoluciones por minuto. Indica cuántas vueltas realiza un eje en un minuto."},
-{c:"Motor",q:"¿Qué es la relación de compresión?",k:"compresion motor",a:"Es la relación entre el volumen del cilindro cuando el pistón está abajo y cuando está arriba."},
-{c:"Lubricación",q:"¿Para qué sirve el aceite del motor?",k:"aceite lubricacion motor",a:"Reduce la fricción, ayuda a controlar la temperatura, limpia y protege las piezas internas."},
-{c:"Lubricación",q:"¿Qué hace el filtro de aceite?",k:"filtro aceite suciedad",a:"Retiene partículas y contaminantes que circulan con el aceite del motor."},
-{c:"Lubricación",q:"¿Qué pasa si el motor tiene poco aceite?",k:"poco aceite nivel",a:"Puede aumentar la fricción y la temperatura, provocar desgaste y causar daños graves. Se debe revisar el nivel siguiendo el manual del vehículo."},
-{c:"Lubricación",q:"¿Qué significa viscosidad del aceite?",k:"viscosidad sae aceite",a:"Es la resistencia del aceite a fluir. Su clasificación debe corresponder a la recomendación del fabricante."},
-{c:"Refrigeración",q:"¿Por qué se calienta un motor?",k:"calienta sobrecalentamiento temperatura",a:"Puede deberse a problemas en el sistema de refrigeración, bajo nivel de refrigerante, fugas, ventilador defectuoso u otras fallas."},
-{c:"Refrigeración",q:"¿Qué función tiene el radiador?",k:"radiador refrigeracion",a:"Ayuda a disipar el calor del refrigerante para mantener controlada la temperatura del motor."},
-{c:"Refrigeración",q:"¿Qué hace el termostato?",k:"termostato temperatura refrigerante",a:"Regula el paso del refrigerante hacia el radiador según la temperatura del motor."},
-{c:"Refrigeración",q:"¿Qué es el refrigerante?",k:"refrigerante anticongelante",a:"Es un líquido formulado para transportar calor y proteger el sistema de refrigeración contra corrosión y temperaturas extremas."},
-{c:"Refrigeración",q:"¿Qué hace el ventilador del radiador?",k:"ventilador radiador aire",a:"Mueve aire a través del radiador para ayudar a enfriar el refrigerante, especialmente cuando el vehículo está detenido o circula lentamente."},
-{c:"Transmisión",q:"¿Qué es la transmisión?",k:"transmision caja cambios",a:"Es el sistema que lleva la potencia del motor hacia las ruedas y adapta la relación entre velocidad y fuerza."},
-{c:"Transmisión",q:"¿Qué función tiene el embrague?",k:"embrague clutch",a:"Permite conectar y desconectar temporalmente la fuerza del motor de la caja de cambios."},
-{c:"Transmisión",q:"¿Qué hace la caja de cambios?",k:"caja cambios velocidades",a:"Modifica la relación de transmisión para adaptar la fuerza y la velocidad a las condiciones de conducción."},
-{c:"Transmisión",q:"¿Qué es el diferencial?",k:"diferencial ruedas curvas",a:"Permite que las ruedas motrices giren a velocidades diferentes, algo necesario al tomar una curva."},
-{c:"Frenos",q:"¿Cómo funciona el sistema de frenos?",k:"frenos detener automóvil",a:"Convierte la energía del movimiento en calor mediante fricción para reducir la velocidad o detener el vehículo."},
-{c:"Frenos",q:"¿Qué función tienen las pastillas de freno?",k:"pastillas freno disco",a:"Presionan el disco de freno para generar fricción y disminuir la velocidad de la rueda."},
-{c:"Frenos",q:"¿Qué es el ABS?",k:"abs frenos bloqueo",a:"Es un sistema antibloqueo que ayuda a evitar que las ruedas se bloqueen durante una frenada fuerte."},
-{c:"Frenos",q:"¿Para qué sirve el líquido de frenos?",k:"liquido frenos hidraulico",a:"Transmite la presión dentro del sistema hidráulico de frenos."},
-{c:"Electricidad",q:"¿Qué función tiene la batería?",k:"bateria electricidad arranque",a:"Almacena energía eléctrica y ayuda a alimentar los sistemas del vehículo y poner en marcha el motor."},
-{c:"Electricidad",q:"¿Qué hace el alternador?",k:"alternador cargar bateria",a:"Genera electricidad cuando el motor está funcionando y ayuda a mantener cargada la batería."},
-{c:"Electricidad",q:"¿Qué es una bujía?",k:"bujia chispa gasolina",a:"Produce una chispa que enciende la mezcla de aire y combustible en los motores de gasolina que utilizan encendido por chispa."},
-{c:"Electricidad",q:"¿Qué es un fusible?",k:"fusible proteccion electrica",a:"Protege un circuito eléctrico. Si la corriente supera cierto límite, el fusible interrumpe el circuito."},
-{c:"Suspensión",q:"¿Qué función tiene la suspensión?",k:"suspension comodidad ruedas",a:"Ayuda a absorber irregularidades del camino y mantener las ruedas en contacto con el suelo."},
-{c:"Suspensión",q:"¿Para qué sirven los amortiguadores?",k:"amortiguador suspension",a:"Controlan los movimientos de los resortes y reducen las oscilaciones del vehículo."},
-{c:"Suspensión",q:"¿Qué es un resorte?",k:"resorte muelle suspension",a:"Es un componente elástico que se comprime y se extiende para absorber irregularidades."},
-{c:"Neumáticos",q:"¿Qué significa presión de neumáticos?",k:"presion llantas aire",a:"Es la presión del aire dentro de la llanta. Debe mantenerse según las especificaciones del fabricante del vehículo."},
-{c:"Neumáticos",q:"¿Qué es la banda de rodadura?",k:"banda rodadura dibujo llanta",a:"Es la parte exterior del neumático que entra en contacto con el pavimento."},
-{c:"Neumáticos",q:"¿Qué es la alineación?",k:"alineacion direccion ruedas",a:"Es el ajuste de los ángulos de las ruedas según las especificaciones del vehículo."},
-{c:"Combustible",q:"¿Qué hace el inyector?",k:"inyector combustible gasolina diesel",a:"Dosifica y pulveriza el combustible para introducirlo en el motor."},
-{c:"Combustible",q:"¿Qué función tiene el filtro de aire?",k:"filtro aire motor",a:"Retiene polvo y partículas para que entre aire limpio al motor."},
-{c:"Combustible",q:"¿Qué hace la bomba de combustible?",k:"bomba gasolina combustible",a:"Envía combustible desde el depósito hacia el sistema de alimentación del motor."},
-{c:"Combustible",q:"¿Qué es el turbocompresor?",k:"turbo turbocompresor potencia",a:"Utiliza la energía de los gases de escape para impulsar una turbina conectada a un compresor que aumenta el aire que entra al motor."},
-{c:"Motor",q:"¿Qué diferencia hay entre gasolina y diésel?",k:"gasolina diesel diferencias",a:"Los motores de gasolina normalmente encienden la mezcla mediante una chispa. Los diésel encienden el combustible mediante la alta temperatura del aire comprimido."},
-{c:"Motor",q:"¿Qué es un motor de cuatro tiempos?",k:"cuatro tiempos admision compresion",a:"Realiza cuatro etapas: admisión, compresión, combustión o expansión y escape."},
-{c:"Motor",q:"¿Qué es un motor de dos tiempos?",k:"dos tiempos motor",a:"Es un motor que completa su ciclo de trabajo en dos movimientos del pistón, combinando varias etapas."},
-{c:"Electricidad",q:"¿Qué es un sensor?",k:"sensor computadora vehiculo",a:"Es un dispositivo que detecta una condición, como temperatura o presión, y envía información al sistema electrónico."},
-{c:"Electricidad",q:"¿Qué es la ECU?",k:"ecu computadora motor",a:"Es la unidad electrónica de control que recibe datos de sensores y gestiona determinadas funciones del vehículo."},
-{c:"Carrocería",q:"¿Qué es el chasis?",k:"chasis estructura carroceria",a:"Es la estructura que soporta y conecta diferentes componentes del vehículo. Su diseño depende del tipo de automóvil."},
-{c:"Carrocería",q:"¿Qué función tiene el parabrisas?",k:"parabrisas vidrio seguridad",a:"Permite la visibilidad frontal y forma parte de la estructura de seguridad del vehículo."}
+"use strict";
+
+/* BASE DE PREGUNTAS Y RESPUESTAS */
+const data=[
+["Motor","¿Qué es un motor?","Es una máquina que transforma energía en movimiento. En los automóviles puede ser de combustión interna o eléctrico.","motor funcionamiento"],
+["Motor","¿Qué función cumple el pistón?","Se desplaza dentro del cilindro y transmite la fuerza generada durante la combustión hacia la biela.","piston cilindro"],
+["Motor","¿Qué es un cilindro?","Es una cámara donde se desplaza el pistón. Forma parte fundamental del motor de combustión.","cilindro"],
+["Motor","¿Qué hace la biela?","Conecta el pistón con el cigüeñal y transmite el movimiento entre ambos.","biela"],
+["Motor","¿Qué hace el cigüeñal?","Transforma el movimiento alternativo de los pistones en movimiento giratorio.","cigueñal"],
+["Motor","¿Qué es la culata?","Es la pieza que cierra la parte superior de los cilindros y puede alojar válvulas y conductos.","culata"],
+["Motor","¿Qué hacen las válvulas?","Controlan la entrada de aire o mezcla y la salida de los gases del cilindro.","valvulas"],
+["Motor","¿Qué es el árbol de levas?","Es un eje que acciona las válvulas en el momento adecuado.","arbol levas"],
+["Motor","¿Qué significa cilindrada?","Es el volumen total desplazado por los pistones dentro de los cilindros. Se expresa normalmente en litros o centímetros cúbicos.","cilindrada"],
+["Motor","¿Qué significa RPM?","Significa revoluciones por minuto e indica cuántas vueltas realiza un eje en un minuto.","rpm"],
+["Motor","¿Qué es la relación de compresión?","Es la relación entre el volumen del cilindro cuando el pistón está abajo y el volumen cuando está arriba.","compresion"],
+["Motor","¿Qué es un motor de cuatro tiempos?","Es un motor cuyo ciclo comprende admisión, compresión, expansión o combustión y escape.","cuatro tiempos"],
+["Motor","¿Qué diferencia hay entre gasolina y diésel?","En los motores de gasolina normalmente una chispa enciende la mezcla. En los diésel, el combustible se enciende por la alta temperatura del aire comprimido.","gasolina diesel"],
+["Lubricación","¿Para qué sirve el aceite del motor?","Reduce la fricción, ayuda a controlar la temperatura y protege las piezas internas del motor.","aceite lubricacion"],
+["Lubricación","¿Qué hace el filtro de aceite?","Retiene partículas y contaminantes que circulan con el aceite.","filtro aceite"],
+["Lubricación","¿Qué pasa si el motor tiene poco aceite?","Puede aumentar la fricción y el desgaste, provocar sobrecalentamiento y causar daños graves.","poco aceite"],
+["Lubricación","¿Qué es la viscosidad?","Es la resistencia de un líquido a fluir. La viscosidad del aceite debe cumplir las especificaciones del fabricante.","viscosidad"],
+["Refrigeración","¿Por qué se calienta un motor?","Puede deberse a bajo nivel de refrigerante, fugas, fallas del ventilador, problemas del termostato u otras averías.","calienta sobrecalentamiento"],
+["Refrigeración","¿Para qué sirve el radiador?","Ayuda a disipar el calor del refrigerante para controlar la temperatura del motor.","radiador"],
+["Refrigeración","¿Qué hace el termostato?","Regula el paso del refrigerante hacia el radiador según la temperatura del motor.","termostato"],
+["Refrigeración","¿Qué es el refrigerante?","Es un líquido que transporta calor y protege el sistema de refrigeración contra corrosión y temperaturas extremas.","refrigerante anticongelante"],
+["Refrigeración","¿Qué hace el ventilador del radiador?","Mueve aire a través del radiador para ayudar a enfriar el refrigerante.","ventilador"],
+["Transmisión","¿Qué es la transmisión?","Es el sistema que lleva la potencia del motor hacia las ruedas y adapta la relación entre velocidad y fuerza.","transmision"],
+["Transmisión","¿Qué hace el embrague?","Permite conectar y desconectar temporalmente la fuerza del motor de la caja de cambios.","embrague clutch"],
+["Transmisión","¿Para qué sirve la caja de cambios?","Modifica la relación de transmisión para adaptar la fuerza y la velocidad a las condiciones de conducción.","caja cambios"],
+["Transmisión","¿Qué es el diferencial?","Permite que las ruedas motrices giren a velocidades diferentes, algo necesario al tomar una curva.","diferencial"],
+["Frenos","¿Cómo funciona el sistema de frenos?","Convierte la energía del movimiento en calor mediante fricción para reducir la velocidad o detener el vehículo.","frenos"],
+["Frenos","¿Qué hacen las pastillas de freno?","Presionan el disco de freno para generar fricción y disminuir la velocidad de la rueda.","pastillas disco"],
+["Frenos","¿Qué es el ABS?","Es un sistema antibloqueo que ayuda a evitar que las ruedas se bloqueen durante una frenada fuerte.","abs"],
+["Frenos","¿Para qué sirve el líquido de frenos?","Transmite la presión dentro del sistema hidráulico de frenos.","liquido frenos"],
+["Electricidad","¿Para qué sirve la batería?","Almacena energía eléctrica y alimenta diferentes sistemas del vehículo, además de ayudar al arranque.","bateria"],
+["Electricidad","¿Qué hace el alternador?","Genera electricidad cuando el motor funciona y ayuda a mantener cargada la batería.","alternador"],
+["Electricidad","¿Qué es una bujía?","Produce una chispa que enciende la mezcla de aire y combustible en los motores de gasolina que usan encendido por chispa.","bujia"],
+["Electricidad","¿Qué es un fusible?","Protege un circuito eléctrico. Si la corriente supera cierto límite, interrumpe el circuito.","fusible"],
+["Electricidad","¿Qué es un sensor?","Es un dispositivo que detecta condiciones como temperatura o presión y envía información al sistema electrónico.","sensor"],
+["Electricidad","¿Qué es la ECU?","Es la unidad electrónica de control que recibe información de sensores y gestiona distintas funciones del vehículo.","ecu computadora"],
+["Suspensión","¿Qué función tiene la suspensión?","Ayuda a absorber irregularidades del camino y mantener las ruedas en contacto con el suelo.","suspension"],
+["Suspensión","¿Para qué sirven los amortiguadores?","Controlan los movimientos de los resortes y reducen las oscilaciones del vehículo.","amortiguadores"],
+["Suspensión","¿Qué es un resorte?","Es un componente elástico que se comprime y extiende para absorber irregularidades.","resorte"],
+["Neumáticos","¿Qué significa presión de neumáticos?","Es la presión del aire dentro de la llanta. Debe mantenerse según las indicaciones del fabricante.","presion llantas"],
+["Neumáticos","¿Qué es la banda de rodadura?","Es la parte exterior del neumático que entra en contacto con el pavimento.","banda rodadura"],
+["Neumáticos","¿Qué es la alineación?","Es el ajuste de los ángulos de las ruedas según las especificaciones del vehículo.","alineacion"],
+["Combustible","¿Qué hace un inyector?","Dosifica y pulveriza el combustible para introducirlo en el motor.","inyector"],
+["Combustible","¿Para qué sirve el filtro de aire?","Retiene polvo y partículas para que entre aire limpio al motor.","filtro aire"],
+["Combustible","¿Qué hace la bomba de combustible?","Envía combustible desde el depósito hacia el sistema de alimentación del motor.","bomba combustible"],
+["Combustible","¿Qué es un turbocompresor?","Utiliza la energía de los gases de escape para impulsar una turbina conectada a un compresor que aumenta el aire que entra al motor.","turbo turbocompresor"],
+["Carrocería","¿Qué es el chasis?","Es una estructura que soporta y conecta diferentes componentes del vehículo. Su diseño depende del tipo de automóvil.","chasis"],
+["Carrocería","¿Para qué sirve el parabrisas?","Permite la visibilidad frontal y forma parte de la estructura de seguridad del vehículo.","parabrisas"]
 ];
 
-const dictionaryData = [
+/* DICCIONARIO */
+const terms=[
+["ABS","Sistema antibloqueo de frenos."],
 ["Alternador","Genera energía eléctrica cuando funciona el motor."],
+["Árbol de levas","Eje que acciona las válvulas."],
+["Batería","Almacena energía eléctrica."],
 ["Biela","Conecta el pistón con el cigüeñal."],
+["Bujía","Produce la chispa de encendido en motores de gasolina."],
 ["Cilindrada","Volumen desplazado por los pistones."],
 ["Cigüeñal","Convierte el movimiento de los pistones en giro."],
+["Cilindro","Cámara donde se desplaza el pistón."],
+["Chasis","Estructura que soporta los componentes del vehículo."],
 ["Culata","Parte superior que cierra los cilindros."],
 ["Diferencial","Permite distintas velocidades de giro entre ruedas."],
 ["Embrague","Conecta y desconecta motor y transmisión."],
 ["ECU","Unidad electrónica de control."],
-["Inyector","Dosifica el combustible."],
+["Fusible","Protege un circuito eléctrico."],
+["Inyector","Dosifica y pulveriza el combustible."],
 ["Pistón","Pieza móvil que se desplaza dentro del cilindro."],
 ["Radiador","Disipa calor del refrigerante."],
+["RPM","Revoluciones por minuto."],
 ["Termostato","Regula el paso del refrigerante."],
 ["Turbo","Compresor accionado por una turbina."],
-["RPM","Revoluciones por minuto."],
-["ABS","Sistema antibloqueo de frenos."]
+["Viscosidad","Resistencia de un líquido a fluir."]
 ];
 
-let currentCategory="Todos";
-
-function normalize(s){
- return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+/* NORMALIZACIÓN: admite búsquedas con o sin tildes */
+function norm(value){
+ return String(value||"").toLocaleLowerCase("es")
+ .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+ .replace(/[^a-z0-9ñ ]/g," ").replace(/\s+/g," ").trim();
 }
+function safe(text){
+ return String(text).replace(/[&<>"']/g,ch=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[ch]);
+}
+
+/* BUSCADOR GENERAL */
+function searchAll(){
+ const query=norm(document.getElementById("mainSearch").value);
+ if(!query){document.getElementById("mainSearch").focus();return;}
+ const words=query.split(" ").filter(w=>w.length>1);
+ const matches=data.map(item=>{
+  const hay=norm(item.join(" "));
+  const score=words.reduce((n,w)=>n+(hay.includes(w)?1:0),0);
+  return {item,score};
+ }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
+ const area=document.getElementById("questionResults");
+ area.innerHTML=matches.length?
+  `<h3>Resultados encontrados: ${matches.length}</h3>`+
+  matches.map(x=>cardHTML(x.item)).join(""):
+  `<div class="notice">No encontramos resultados para «${safe(query)}». Prueba con otra palabra relacionada.</div>`;
+ area.scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.getElementById("mainSearch").addEventListener("keydown",e=>{
+ if(e.key==="Enter")searchAll();
+});
+
+/* PREGUNTAS */
+function cardHTML(item){
+ return `<article class="card result-card">
+ <span class="tag">${safe(item[0])}</span>
+ <h3>${safe(item[1])}</h3>
+ <p>${safe(item[2])}</p></article>`;
+}
+function searchQuestions(){
+ const query=norm(document.getElementById("questionSearch").value);
+ const words=query.split(" ").filter(w=>w.length>1);
+ const matches=data.filter(item=>{
+  const hay=norm(item.join(" "));
+  return !query||words.some(w=>hay.includes(w));
+ });
+ document.getElementById("questionResults").innerHTML=matches.length?
+  matches.map(cardHTML).join(""):
+  '<div class="notice">No encontramos esa pregunta. Prueba con otro término.</div>';
+}
+document.getElementById("questionSearch").addEventListener("input",searchQuestions);
+
+/* BIBLIOTECA */
+let category="Todos";
 function renderFilters(){
- const categories=["Todos",...new Set(knowledge.map(x=>x.c))];
+ const categories=["Todos",...new Set(data.map(x=>x[0]))];
  document.getElementById("filters").innerHTML=categories.map(c=>
- `<button class="${c===currentCategory?'active':''}" onclick="chooseCategory('${c}')">${c}</button>`
+  `<button class="${c===category?"active":""}" data-category="${safe(c)}">${safe(c)}</button>`
  ).join("");
 }
-function showCards(items){
- const area=document.getElementById("results");
- if(!items.length){
-  area.innerHTML='<div class="card">No encontramos esa pregunta. Prueba con otra palabra, por ejemplo: motor, pistón o batería.</div>';
-  return;
- }
- area.innerHTML=items.map((x,i)=>`
- <article class="card">
- <span class="tag">${x.c}</span>
- <h3>${x.q}</h3>
- <div class="answer">${x.a}</div>
- </article>`).join("");
-}
-function chooseCategory(c){
- currentCategory=c;
+document.getElementById("filters").addEventListener("click",e=>{
+ const button=e.target.closest("button[data-category]");
+ if(!button)return;
+ category=button.dataset.category;
  renderFilters();
- const items=c==="Todos"?knowledge:knowledge.filter(x=>x.c===c);
- showCards(items);
-}
-function searchKnowledge(){
- const value=normalize(document.getElementById("searchInput").value.trim());
- if(!value){chooseCategory("Todos");return;}
- const words=value.split(/\s+/).filter(w=>w.length>2 && !["que","como","para","una","del","los","las","por","sirve","hace","funcion","tiene"].includes(w));
- const matches=knowledge.map(item=>{
-  const content=normalize(item.q+" "+item.k+" "+item.a+" "+item.c);
-  let score=0;
-  words.forEach(w=>{if(content.includes(w))score+=1;});
-  return {item,score};
- }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).map(x=>x.item);
- document.getElementById("results").scrollIntoView({behavior:"smooth"});
- showCards(matches);
-}
-document.getElementById("searchInput").addEventListener("keydown",e=>{
- if(e.key==="Enter")searchKnowledge();
+ renderLibrary();
 });
-function renderDictionary(){
- const q=normalize(document.getElementById("dictSearch").value);
- const found=dictionaryData.filter(x=>normalize(x[0]+" "+x[1]).includes(q));
- document.getElementById("dictionary").innerHTML=found.length?
- found.map(x=>`<div class="term"><strong>${x[0]}</strong><br>${x[1]}</div>`).join("")
- : "No encontramos ese término.";
+function renderLibrary(){
+ const items=category==="Todos"?data:data.filter(x=>x[0]===category);
+ document.getElementById("libraryResults").innerHTML=items.map(cardHTML).join("");
 }
-const engineInfo={
- gasolina:"Utiliza gasolina y normalmente una chispa para encender la mezcla. Es común en automóviles ligeros.",
- diesel:"Utiliza combustible diésel y enciende el combustible mediante la temperatura del aire comprimido.",
- electrico:"Utiliza uno o varios motores eléctricos y energía almacenada en baterías.",
- hibrido:"Combina un motor de combustión con uno o varios motores eléctricos."
-};
-function compareEngines(){
- const a=document.getElementById("engineA").value;
- const b=document.getElementById("engineB").value;
- document.getElementById
+
+/* DICCIONARIO */
+function renderDictionary(){
+ const query=norm(document.getElementById("dictSearch").value);
+ const found=terms.filter(t=>norm(t[0]+" "+t[1]).includes(query));
+ document.getElementById("dictionary").innerHTML=found.length?
+  found.map(t=>
