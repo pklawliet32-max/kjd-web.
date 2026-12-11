@@ -4,120 +4,431 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KJD AI</title>
+<meta name="theme-color" content="#123B70">
+<meta name="description" content="MotorRadiz: academia y enciclopedia automotriz. Aprende mecánica, motores y tecnología de vehículos.">
+<title>MotorRadiz ✿ | Academia Automotriz</title>
 
 <style>
-* {
-  box-sizing: border-box;
+:root {
+  --navy:#123B70;
+  --blue:#2463A6;
+  --light:#5B9BD5;
+  --yellow:#F4C542;
+  --pale:#EAF2FA;
+  --white:#fff;
+  --text:#172B43;
+  --muted:#64748b;
+  --bg:#f4f7fb;
 }
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html { scroll-behavior:smooth; }
 
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #ffffff;
-  color: #202124;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
 }
+
+button,input,select { font:inherit; }
 
 header {
-  background: #800020;
-  color: white;
-  padding: 20px;
-  text-align: center;
+  background:var(--navy);
+  color:white;
+  padding:16px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  border-bottom:4px solid var(--yellow);
+  position:sticky;
+  top:0;
+  z-index:10;
 }
 
-header h1 {
-  margin: 0;
-  font-size: 27px;
+.logo {
+  font-size:26px;
+  font-weight:bold;
+  white-space:nowrap;
 }
 
-header p {
-  margin-bottom: 0;
-  font-size: 14px;
+.logo span { color:#83c5ff; }
+.flower { color:var(--yellow); }
+
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:17px;
 }
 
-main {
-  max-width: 750px;
-  margin: auto;
-  padding: 25px 16px;
+nav a {
+  color:white;
+  text-decoration:none;
+  font-size:13px;
 }
 
-.welcome {
-  text-align: center;
-  margin: 35px 0;
+nav a:hover { color:var(--yellow); }
+
+.hero {
+  background:linear-gradient(120deg,#102f58,#2463a6);
+  color:white;
+  text-align:center;
+  padding:75px 7%;
+  position:relative;
+  overflow:hidden;
 }
 
-.welcome h2 {
-  font-size: 26px;
+.hero:before,.hero:after {
+  content:"";
+  position:absolute;
+  width:110px;
+  height:4px;
+  background:var(--yellow);
 }
 
-.welcome p {
-  color: #666;
+.hero:before { top:30px;left:7%; }
+.hero:after { bottom:30px;right:7%; }
+
+.hero h1 {
+  font-size:clamp(32px,6vw,49px);
+  line-height:1.2;
+  margin-bottom:16px;
 }
 
-#chat {
-  min-height: 300px;
-  padding: 10px 0;
+.hero p {
+  max-width:700px;
+  margin:auto;
+  color:#e3efff;
+  font-size:17px;
 }
 
-.message {
-  padding: 13px 16px;
-  border-radius: 15px;
-  margin: 12px 0;
-  max-width: 90%;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
+.hero button {
+  margin-top:25px;
+  padding:13px 25px;
+  border:2px solid var(--yellow);
+  border-radius:7px;
+  background:var(--yellow);
+  color:var(--navy);
+  font-weight:bold;
+  cursor:pointer;
 }
 
-.user {
-  background: #800020;
-  color: white;
-  margin-left: auto;
+.hero button:hover { background:white; }
+
+.search-area {
+  max-width:750px;
+  margin:30px auto 0;
 }
 
-.bot {
-  background: #f1f1f1;
-  color: #222;
-  margin-right: auto;
+.search-area input {
+  width:100%;
+  padding:16px;
+  border:2px solid transparent;
+  border-radius:9px;
+  outline:none;
+  font-size:16px;
 }
 
-.input-area {
-  display: flex;
-  gap: 8px;
-  position: sticky;
-  bottom: 0;
-  background: white;
-  padding: 12px 0;
+.search-area input:focus { border-color:var(--yellow); }
+
+.search-hint {
+  color:#d8eaff;
+  font-size:12px;
+  margin-top:8px;
 }
 
-input {
-  flex: 1;
-  min-width: 0;
-  padding: 15px;
-  border: 1px solid #ccc;
-  border-radius: 25px;
-  font-size: 16px;
-  outline: none;
+.section {
+  padding:48px 7%;
+  scroll-margin-top:90px;
 }
 
-button {
-  background: #800020;
-  color: white;
-  border: none;
-  border-radius: 25px;
-  padding: 0 20px;
-  font-size: 16px;
-  cursor: pointer;
+.section-heading {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:8px;
 }
 
-button:active {
-  opacity: 0.7;
+.section-heading h2 {
+  color:var(--navy);
+  font-size:27px;
+}
+
+.yellow-line {
+  width:42px;
+  height:4px;
+  border-radius:5px;
+  background:var(--yellow);
+  flex-shrink:0;
+}
+
+.subtitle {
+  color:var(--muted);
+  margin-bottom:24px;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:14px;
+  padding:25px 7%;
+}
+
+.stat {
+  background:white;
+  padding:19px;
+  text-align:center;
+  border-radius:10px;
+  border-bottom:3px solid var(--yellow);
+  box-shadow:0 3px 12px #18385c0c;
+}
+
+.stat strong {
+  display:block;
+  color:var(--blue);
+  font-size:25px;
+}
+
+.stat span {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.filters {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-bottom:24px;
+}
+
+.filters button {
+  padding:9px 15px;
+  border:1px solid #cbd5e1;
+  border-radius:20px;
+  background:white;
+  color:var(--navy);
+  cursor:pointer;
+}
+
+.filters button.active,
+.filters button:hover {
+  background:var(--blue);
+  color:white;
+  border-color:var(--yellow);
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(225px,1fr));
+  gap:18px;
+}
+
+.card {
+  background:white;
+  border:1px solid #e2e8f0;
+  border-bottom:4px solid var(--yellow);
+  border-radius:11px;
+  overflow:hidden;
+  box-shadow:0 4px 15px #18385c0b;
+  transition:transform .2s,box-shadow .2s;
+}
+
+.card:hover {
+  transform:translateY(-4px);
+  box-shadow:0 8px 20px #18385c18;
+}
+
+.card-icon {
+  background:var(--pale);
+  padding:20px;
+  font-size:36px;
+}
+
+.card-content { padding:19px; }
+
+.card h3 {
+  color:var(--navy);
+  margin-bottom:7px;
+}
+
+.card p {
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:15px;
+}
+
+.tag {
+  display:inline-block;
+  color:var(--blue);
+  background:var(--pale);
+  border-radius:20px;
+  padding:4px 9px;
+  font-size:11px;
+  margin-bottom:10px;
+}
+
+.primary-btn,.secondary-btn {
+  border:0;
+  border-radius:6px;
+  padding:10px 15px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.primary-btn {
+  background:var(--blue);
+  color:white;
+}
+
+.primary-btn:hover { background:var(--navy); }
+
+.secondary-btn {
+  background:var(--pale);
+  color:var(--navy);
+  border:1px solid var(--yellow);
+}
+
+.result-info {
+  color:var(--muted);
+  margin-bottom:15px;
+  font-size:13px;
+}
+
+.empty {
+  display:none;
+  padding:25px;
+  color:var(--muted);
+  text-align:center;
+  background:white;
+  border-radius:9px;
+}
+
+.detail {
+  display:none;
+  background:white;
+  padding:25px;
+  border-radius:11px;
+  border-top:4px solid var(--yellow);
+  margin-top:25px;
+  box-shadow:0 4px 15px #18385c12;
+}
+
+.detail h3 { color:var(--navy);margin-bottom:12px; }
+.detail h4 { color:var(--blue);margin:17px 0 6px; }
+.detail ul { padding-left:22px;margin:8px 0; }
+.detail p { margin:9px 0; }
+
+.notice {
+  background:#fff8e7;
+  border-left:4px solid var(--yellow);
+  padding:13px;
+  margin-top:17px;
+  border-radius:4px;
+  font-size:14px;
+}
+
+.soft-section {
+  background:var(--pale);
+  border-top:3px solid var(--yellow);
+  border-bottom:3px solid var(--yellow);
+}
+
+.tool-box {
+  background:white;
+  padding:23px;
+  border-radius:11px;
+  border:1px solid #dce5ef;
+  margin-bottom:20px;
+}
+
+.tool-box h3 { color:var(--navy);margin-bottom:12px; }
+
+.tool-box input,.tool-box select {
+  padding:12px;
+  border:1px solid #cbd5e1;
+  border-radius:7px;
+  width:100%;
+  margin:7px 0 13px;
+  background:white;
+}
+
+.glossary-list {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:10px;
+}
+
+.glossary-item {
+  background:white;
+  padding:14px;
+  border-radius:8px;
+  border-left:3px solid var(--yellow);
+}
+
+.glossary-item strong {
+  color:var(--blue);
+  display:block;
+}
+
+.quiz-question {
+  font-size:18px;
+  color:var(--navy);
+  font-weight:bold;
+  margin-bottom:16px;
+}
+
+.quiz-options {
+  display:grid;
+  gap:10px;
+}
+
+.quiz-options button {
+  background:#f4f7fb;
+  border:1px solid #dbe5f0;
+  padding:12px;
+  border-radius:7px;
+  text-align:left;
+  cursor:pointer;
+}
+
+.quiz-options button:hover {
+  border-color:var(--blue);
+  background:var(--pale);
+}
+
+.quiz-feedback {
+  margin-top:15px;
+  font-weight:bold;
 }
 
 footer {
-  text-align: center;
-  color: #888;
-  font-size: 12px;
-  padding: 20px;
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:30px 15px;
+  border-top:4px solid var(--yellow);
+}
+
+footer .logo { margin-bottom:8px; }
+
+footer p {
+  font-size:13px;
+  color:#d8eaff;
+}
+
+@media(max-width:650px) {
+  header { justify-content:center; }
+  nav { justify-content:center; }
+  .hero { padding:65px 6%; }
+  .section { padding:38px 6%; }
+  .section-heading h2 { font-size:23px; }
 }
 </style>
 </head>
@@ -125,75 +436,306 @@ footer {
 <body>
 
 <header>
-  <h1>KJD AI</h1>
-  <p>Tu espacio para descubrir el mundo</p>
+  <div class="logo">Motor<span>Radiz</span> <span class="flower">✿</span></div>
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#academia">Academia</a>
+    <a href="#diccionario">Diccionario</a>
+    <a href="#herramientas">Herramientas</a>
+    <a href="#examen">Examen</a>
+  </nav>
 </header>
 
-<main>
+<section class="hero" id="inicio">
+  <h1>El mundo automotriz comienza aquí</h1>
+  <p>Aprende cómo funcionan los vehículos, descubre sus componentes, comprende la mecánica y explora la tecnología que mueve al mundo.</p>
 
-  <section class="welcome" id="welcome">
-    <h2>¡Hola! 👋</h2>
-    <p>Bienvenido a KJD AI. ¿Qué te gustaría descubrir hoy?</p>
-  </section>
+  <button onclick="document.getElementById('academia').scrollIntoView({behavior:'smooth'})">
+    Explorar academia
+  </button>
 
-  <div id="chat"></div>
+  <div class="search-area">
+    <input id="globalSearch" type="search" placeholder="🔎 Busca motores, piezas, marcas, sistemas...">
+    <div class="search-hint">Busca cualquier tema dentro de nuestra biblioteca.</div>
+  </div>
+</section>
 
-  <div class="input-area">
-    <input
-      type="text"
-      id="question"
-      placeholder="Escribe tu pregunta..."
-      autocomplete="off"
-    >
-    <button onclick="sendMessage()">Enviar</button>
+<div class="stats">
+  <div class="stat"><strong>12+</strong><span>Áreas de aprendizaje</span></div>
+  <div class="stat"><strong>40+</strong><span>Temas disponibles</span></div>
+  <div class="stat"><strong>3</strong><span>Niveles educativos</span></div>
+  <div class="stat"><strong>1</strong><span>Objetivo: aprender</span></div>
+</div>
+
+<section class="section" id="academia">
+  <div class="section-heading">
+    <div class="yellow-line"></div>
+    <h2>Biblioteca automotriz</h2>
+    <span class="flower">✿</span>
+  </div>
+  <p class="subtitle">Explora las diferentes áreas de la mecánica y tecnología automotriz.</p>
+
+  <div class="filters" id="filters">
+    <button class="active" data-filter="todos">Todos</button>
+    <button data-filter="motores">Motores</button>
+    <button data-filter="transmision">Transmisión</button>
+    <button data-filter="electricidad">Electricidad</button>
+    <button data-filter="sistemas">Sistemas</button>
+    <button data-filter="diagnostico">Diagnóstico</button>
+    <button data-filter="vehiculos">Vehículos</button>
+    <button data-filter="mantenimiento">Mantenimiento</button>
   </div>
 
-</main>
+  <p class="result-info" id="resultInfo"></p>
+  <div class="grid" id="courseGrid"></div>
+  <div class="empty" id="empty">No encontramos resultados. Prueba otra búsqueda.</div>
+
+  <div class="detail" id="detail">
+    <div id="detailContent"></div>
+    <button class="secondary-btn" onclick="closeDetail()">Cerrar tema</button>
+  </div>
+</section>
+
+<section class="section soft-section" id="diccionario">
+  <div class="section-heading">
+    <div class="yellow-line"></div>
+    <h2>Diccionario mecánico</h2>
+  </div>
+  <p class="subtitle">Aprende el significado de términos utilizados en el mundo automotriz.</p>
+
+  <div class="tool-box">
+    <input type="search" id="dictionarySearch" placeholder="Buscar una palabra: pistón, torque, chasis...">
+    <div class="glossary-list" id="glossary"></div>
+  </div>
+</section>
+
+<section class="section" id="herramientas">
+  <div class="section-heading">
+    <div class="yellow-line"></div>
+    <h2>Centro de herramientas</h2>
+  </div>
+  <p class="subtitle">Recursos educativos para comprender mejor los automóviles.</p>
+
+  <div class="tool-box">
+    <h3>🔍 Comparador educativo de motores</h3>
+    <p>Selecciona dos tipos de motores para conocer algunas de sus diferencias generales.</p>
+
+    <label for="engineA">Primer motor</label>
+    <select id="engineA">
+      <option value="gasolina">Gasolina</option>
+      <option value="diesel">Diésel</option>
+      <option value="electrico">Eléctrico</option>
+      <option value="hibrido">Híbrido</option>
+    </select>
+
+    <label for="engineB">Segundo motor</label>
+    <select id="engineB">
+      <option value="diesel">Diésel</option>
+      <option value="gasolina">Gasolina</option>
+      <option value="electrico">Eléctrico</option>
+      <option value="hibrido">Híbrido</option>
+    </select>
+
+    <button class="primary-btn" onclick="compareEngines()">Comparar motores</button>
+    <div class="detail" id="comparison" style="display:none"></div>
+  </div>
+
+  <div class="tool-box">
+    <h3>💡 Curiosidades automotrices</h3>
+    <p id="factText">¿Sabías que los primeros automóviles eran muy diferentes a los vehículos modernos?</p>
+    <button class="primary-btn" onclick="newFact()">Otra curiosidad</button>
+  </div>
+</section>
+
+<section class="section soft-section" id="examen">
+  <div class="section-heading">
+    <div class="yellow-line"></div>
+    <h2>Prueba tus conocimientos</h2>
+  </div>
+  <p class="subtitle">Responde preguntas y descubre cuánto sabes de mecánica.</p>
+
+  <div class="tool-box">
+    <div id="quiz">
+      <p class="quiz-question" id="question"></p>
+      <div class="quiz-options" id="options"></div>
+      <p class="quiz-feedback" id="feedback"></p>
+      <p id="score" style="margin-top:12px;color:#64748b"></p>
+      <button class="secondary-btn" id="nextQuestion" style="display:none" onclick="nextQuiz()">Siguiente pregunta</button>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <div class="yellow-line"></div>
+    <h2>Aprende por niveles</h2>
+  </div>
+  <p class="subtitle">Avanza paso a paso y construye tus conocimientos.</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-icon">🌱</div>
+      <div class="card-content">
+        <span class="tag">Nivel 1</span>
+        <h3>Principiante</h3>
+        <p>Conceptos básicos, nombres de piezas y funcionamiento general de los vehículos.</p>
+        <button class="primary-btn" onclick="showLevel('principiante')">Ver temas</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">⚙️</div>
+      <div class="card-content">
+        <span class="tag">Nivel 2</span>
+        <h3>Intermedio</h3>
+        <p>Comprende sistemas, componentes, síntomas y principios de diagnóstico.</p>
+        <button class="primary-btn" onclick="showLevel('intermedio')">Ver temas</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🏁</div>
+      <div class="card-content">
+        <span class="tag">Nivel 3</span>
+        <h3>Avanzado</h3>
+        <p>Explora tecnologías, ingeniería, gestión electrónica y funcionamiento complejo.</p>
+        <button class="primary-btn" onclick="showLevel('avanzado')">Ver temas</button>
+      </div>
+    </div>
+  </div>
+  <div class="detail" id="levelDetail"></div>
+</section>
 
 <footer>
-  KJD AI © 2026 · Todos los derechos reservados
+  <div class="logo">Motor<span>Radiz</span> <span class="flower">✿</span></div>
+  <p>ACADEMIA Y ENCICLOPEDIA AUTOMOTRIZ</p>
+  <p>Aprende. Comprende. Descubre.</p>
+  <p style="margin-top:12px">© 2026 MotorRadiz. Proyecto educativo.</p>
 </footer>
 
 <script>
-function sendMessage() {
-  const input = document.getElementById("question");
-  const chat = document.getElementById("chat");
-  const welcome = document.getElementById("welcome");
-
-  const question = input.value.trim();
-
-  if (!question) return;
-
-  welcome.style.display = "none";
-
-  const userMessage = document.createElement("div");
-  userMessage.className = "message user";
-  userMessage.textContent = question;
-  chat.appendChild(userMessage);
-
-  input.value = "";
-
-  const botMessage = document.createElement("div");
-  botMessage.className = "message bot";
-  botMessage.textContent =
-    "¡Gracias por probar KJD AI! Esta es nuestra primera versión. Todavía estamos trabajando para conectar una inteligencia artificial real que pueda responder tus preguntas.";
-  chat.appendChild(botMessage);
-
-  window.scrollTo({
-    top: document.body.scrollHeight,
-    behavior: "smooth"
-  });
-}
-
-document.getElementById("question").addEventListener(
-  "keydown",
-  function(event) {
-    if (event.key === "Enter") {
-      sendMessage();
-    }
-  }
-);
-</script>
-
-</body>
-</html>
+const courses = [
+{
+ title:"El motor de combustión",
+ icon:"⚙️",category:"motores",level:"Principiante",
+ description:"Descubre cómo el motor transforma la energía en movimiento.",
+ keywords:"piston cilindro biela cigüeñal valvulas gasolina combustion",
+ content:`
+ <h3>⚙️ El motor de combustión</h3>
+ <p>Es una máquina que transforma la energía liberada por el combustible en movimiento mecánico.</p>
+ <h4>Componentes principales</h4>
+ <ul>
+ <li><b>Pistón:</b> se desplaza dentro del cilindro.</li>
+ <li><b>Cilindro:</b> espacio donde se mueve el pistón.</li>
+ <li><b>Biela:</b> conecta el pistón con el cigüeñal.</li>
+ <li><b>Cigüeñal:</b> convierte el movimiento alternativo en rotación.</li>
+ <li><b>Válvulas:</b> controlan el intercambio de gases.</li>
+ <li><b>Árbol de levas:</b> coordina la apertura y cierre de válvulas.</li>
+ </ul>
+ <h4>Los cuatro tiempos</h4>
+ <ol><li>Admisión.</li><li>Compresión.</li><li>Expansión o combustión.</li><li>Escape.</li></ol>
+ <p class="notice">No todos los motores funcionan igual. Los motores eléctricos, por ejemplo, no utilizan combustión interna.</p>`
+},
+{
+ title:"Motores diésel",
+ icon:"🚛",category:"motores",level:"Intermedio",
+ description:"Conoce las características del encendido por compresión.",
+ keywords:"diesel combustible inyeccion compresion camion",
+ content:`
+ <h3>🚛 Motores diésel</h3>
+ <p>En un motor diésel, el combustible se enciende gracias a las condiciones de alta temperatura generadas al comprimir el aire dentro del cilindro.</p>
+ <h4>Características</h4>
+ <ul><li>Encendido por compresión.</li><li>Utiliza inyección de combustible.</li><li>Es común en camiones y maquinaria.</li><li>Puede ofrecer un alto par motor a bajas revoluciones.</li></ul>
+ <h4>Componentes relacionados</h4>
+ <p>Inyectores, bomba de combustible, turbocompresor y sistema de admisión.</p>`
+},
+{
+ title:"Motores de gasolina",
+ icon:"🏎️",category:"motores",level:"Principiante",
+ description:"Aprende cómo funciona la combustión en motores de gasolina.",
+ keywords:"gasolina bujias chispa inyeccion cilindro",
+ content:`
+ <h3>🏎️ Motores de gasolina</h3>
+ <p>En muchos motores de gasolina, una bujía produce la chispa que inicia la combustión de la mezcla de aire y combustible.</p>
+ <h4>Elementos importantes</h4>
+ <ul><li>Bujías.</li><li>Bobinas de encendido.</li><li>Inyectores.</li><li>Admisión de aire.</li><li>Sistema de escape.</li></ul>
+ <p>Son comunes en automóviles particulares y vehículos deportivos.</p>`
+},
+{
+ title:"Motores V6 y V8",
+ icon:"🔩",category:"motores",level:"Intermedio",
+ description:"Descubre las configuraciones de cilindros en forma de V.",
+ keywords:"v6 v8 cilindros configuracion motor deportivo",
+ content:`
+ <h3>🔩 Motores V6 y V8</h3>
+ <p>La letra V describe la disposición de dos bancadas de cilindros formando un ángulo.</p>
+ <ul><li><b>V6:</b> tiene seis cilindros.</li><li><b>V8:</b> tiene ocho cilindros.</li></ul>
+ <p>El tamaño, la potencia y el consumo dependen también del diseño, la cilindrada, la tecnología y la calibración del motor.</p>`
+},
+{
+ title:"Turbocompresores",
+ icon:"🌪️",category:"motores",level:"Intermedio",
+ description:"Comprende cómo un turbo aprovecha los gases de escape.",
+ keywords:"turbo turbocompresor presion aire potencia",
+ content:`
+ <h3>🌪️ Turbocompresores</h3>
+ <p>Un turbocompresor utiliza la energía de los gases de escape para mover una turbina conectada a un compresor.</p>
+ <h4>¿Qué consigue?</h4>
+ <p>Introduce aire a mayor presión en el motor, permitiendo que entre más oxígeno para la combustión.</p>
+ <p>El sistema requiere control de temperatura, lubricación y presión.</p>`
+},
+{
+ title:"Transmisión manual",
+ icon:"⚙️",category:"transmision",level:"Principiante",
+ description:"Conoce cómo se transmite la fuerza mediante engranajes.",
+ keywords:"caja cambios manual embrague velocidades engranajes",
+ content:`
+ <h3>⚙️ Transmisión manual</h3>
+ <p>La transmisión manual permite seleccionar diferentes relaciones de engranajes.</p>
+ <h4>Partes principales</h4>
+ <ul><li>Embrague.</li><li>Engranajes.</li><li>Ejes.</li><li>Selector de cambios.</li></ul>
+ <p>Las diferentes relaciones permiten adaptar la velocidad de giro y el par que llega a las ruedas.</p>`
+},
+{
+ title:"Transmisión automática",
+ icon:"🚘",category:"transmision",level:"Intermedio",
+ description:"Aprende los principios de las cajas automáticas.",
+ keywords:"automatica caja cambios convertidor torque",
+ content:`
+ <h3>🚘 Transmisión automática</h3>
+ <p>Una transmisión automática selecciona las relaciones de marcha sin que el conductor tenga que accionar manualmente un embrague convencional.</p>
+ <h4>Tipos conocidos</h4>
+ <ul><li>Automática tradicional.</li><li>CVT.</li><li>Doble embrague.</li></ul>
+ <p>Cada diseño utiliza mecanismos y controles diferentes.</p>`
+},
+{
+ title:"Diferencial",
+ icon:"🔧",category:"transmision",level:"Intermedio",
+ description:"Descubre por qué las ruedas necesitan girar a distintas velocidades.",
+ keywords:"diferencial eje ruedas transmision",
+ content:`
+ <h3>🔧 El diferencial</h3>
+ <p>El diferencial permite que las ruedas motrices de un mismo eje giren a velocidades diferentes, algo importante al tomar curvas.</p>
+ <p>También transmite fuerza desde la transmisión hacia las ruedas motrices.</p>`
+},
+{
+ title:"Sistema eléctrico",
+ icon:"🔋",category:"electricidad",level:"Principiante",
+ description:"Comprende cómo se distribuye la electricidad en un vehículo.",
+ keywords:"electricidad bateria alternador fusibles cables",
+ content:`
+ <h3>🔋 Sistema eléctrico</h3>
+ <p>Alimenta distintos equipos y sistemas del vehículo.</p>
+ <h4>Componentes</h4>
+ <ul><li><b>Batería:</b> almacena energía.</li><li><b>Alternador:</b> produce electricidad con el motor en marcha.</li><li><b>Fusibles:</b> protegen circuitos.</li><li><b>Cableado:</b> conecta los componentes.</li></ul>
+ <p class="notice">La electricidad automotriz puede causar daños. Las intervenciones eléctricas deben realizarlas personas capacitadas.</p>`
+},
+{
+ title:"Batería automotriz",
+ icon:"🔋",category:"electricidad",level:"Principiante",
+ description:"Conoce la función de la batería y sus características.",
+ keywords:"bateria voltaje amperios arranque",
+ content:`
+ <h3>🔋 Batería automotriz</h3>
+ <p>La batería almacena energía eléctrica para ayudar a arrancar el vehículo y alimentar sistemas cuando corresponde.</p>
+ <h4>Co
