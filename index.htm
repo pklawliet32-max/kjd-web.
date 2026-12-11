@@ -4,418 +4,407 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KJD AI</title>
-
+<title>MotorRadiz | Academia Automotriz</title>
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: Arial, sans-serif;
+:root {
+  --navy:#123B70;
+  --blue:#2463A6;
+  --light:#5B9BD5;
+  --pale:#EAF2FA;
+  --yellow:#F4C542;
+  --white:#fff;
+  --text:#203047;
 }
-
-body {
-  background: #ffffff;
-  color: #171717;
-  height: 100vh;
-  overflow: hidden;
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f4f7fb;
+  color:var(--text);
 }
-
-.app {
-  display: flex;
-  height: 100vh;
+header{
+  background:var(--navy);
+  color:white;
+  padding:25px 6%;
+  border-bottom:5px solid var(--yellow);
 }
-
-.sidebar {
-  width: 260px;
-  background: #f7f7f7;
-  border-right: 1px solid #e5e5e5;
-  padding: 20px 14px;
-  display: flex;
-  flex-direction: column;
+.brand{font-size:28px;font-weight:bold}
+.flower{color:var(--yellow);font-size:30px}
+header p{margin:8px 0 0;color:#dceaff}
+nav{
+  background:white;
+  padding:12px 5%;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  position:sticky;
+  top:0;
+  z-index:5;
+  box-shadow:0 2px 8px #0001;
 }
-
-.brand {
-  font-size: 25px;
-  font-weight: 900;
-  color: #701b39;
-  margin: 5px 10px 30px;
+nav a{
+  color:var(--navy);
+  text-decoration:none;
+  font-weight:bold;
+  padding:8px;
 }
-
-.new-chat {
-  background: white;
-  border: 1px solid #ddd;
-  padding: 13px;
-  border-radius: 10px;
-  text-align: left;
-  font-weight: bold;
-  cursor: pointer;
+nav a:hover{color:var(--blue)}
+.container{max-width:1100px;margin:auto;padding:25px 16px}
+.hero{
+  background:linear-gradient(120deg,#123B70,#2463A6);
+  color:white;
+  padding:35px 25px;
+  border-radius:15px;
+  border-bottom:5px solid var(--yellow);
 }
-
-.new-chat:hover {
-  background: #eee;
+.hero h1{font-size:30px;margin-top:0}
+.search{
+  display:flex;
+  gap:8px;
+  margin-top:20px;
+  flex-wrap:wrap;
 }
-
-.history-title {
-  color: #777;
-  font-size: 12px;
-  margin: 30px 10px 12px;
+input,select{
+  padding:13px;
+  border:1px solid #cbd6e3;
+  border-radius:9px;
+  font-size:16px;
 }
-
-.history {
-  flex: 1;
-  overflow-y: auto;
+.search input{flex:1;min-width:190px}
+button{
+  background:var(--blue);
+  color:white;
+  border:0;
+  border-radius:8px;
+  padding:12px 16px;
+  cursor:pointer;
+  font-weight:bold;
 }
-
-.history-item {
-  padding: 12px;
-  border-radius: 9px;
-  font-size: 14px;
-  cursor: pointer;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+button:hover{background:var(--navy)}
+section{margin-top:35px}
+h2{color:var(--navy);border-bottom:3px solid var(--yellow);padding-bottom:10px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.filters button{background:#dceafa;color:var(--navy)}
+.filters button.active{background:var(--navy);color:white}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:15px;
 }
-
-.history-item:hover,
-.history-item.active {
-  background: #eaeaea;
+.card{
+  background:white;
+  padding:18px;
+  border-radius:12px;
+  box-shadow:0 3px 12px #18375b12;
+  border:1px solid #e1e9f2;
 }
-
-.profile {
-  border-top: 1px solid #ddd;
-  padding: 16px 8px 0;
-  font-weight: bold;
+.card h3{color:var(--blue);margin-top:0}
+.answer{
+  background:var(--pale);
+  border-left:4px solid var(--yellow);
+  padding:14px;
+  border-radius:7px;
+  margin-top:12px;
+  line-height:1.6;
 }
-
-.main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  min-width: 0;
+.tag{
+  color:#55718f;
+  font-size:12px;
+  font-weight:bold;
+  text-transform:uppercase;
 }
-
-.topbar {
-  height: 65px;
-  border-bottom: 1px solid #eee;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 24px;
+.question{
+  cursor:pointer;
+  border:0;
+  background:transparent;
+  color:var(--navy);
+  padding:0;
+  text-align:left;
+  font-size:17px;
+  width:100%;
 }
-
-.topbar strong {
-  font-size: 17px;
+.question:hover{color:var(--blue)}
+.hidden{display:none}
+#results{margin-top:20px}
+.term{padding:12px 0;border-bottom:1px solid #e2e9f0}
+.term strong{color:var(--blue)}
+.lesson{line-height:1.7}
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:10px;
 }
-
-.plan {
-  color: #701b39;
-  font-weight: bold;
-  font-size: 13px;
+.photo{
+  min-height:110px;
+  background:#e5edf7;
+  border:2px dashed #9bb4d1;
+  border-radius:9px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#59728e;
+  text-align:center;
+  padding:10px;
 }
-
-.messages {
-  flex: 1;
-  overflow-y: auto;
-  padding: 35px 20px 150px;
-  width: 100%;
-  max-width: 850px;
-  margin: 0 auto;
+footer{
+  margin-top:50px;
+  padding:25px;
+  text-align:center;
+  background:var(--navy);
+  color:white;
 }
-
-.welcome {
-  text-align: center;
-  margin-top: 12vh;
-}
-
-.welcome h1 {
-  font-size: 34px;
-  font-weight: 900;
-  margin-bottom: 12px;
-}
-
-.welcome p {
-  color: #666;
-  font-size: 15px;
-}
-
-.message {
-  margin: 22px 0;
-  line-height: 1.7;
-  font-size: 16px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.user-message {
-  background: #f2f2f2;
-  padding: 13px 17px;
-  border-radius: 17px;
-  margin-left: auto;
-  max-width: 85%;
-  width: fit-content;
-}
-
-.ai-message {
-  padding: 8px 4px;
-}
-
-.composer-area {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 20px;
-  background: linear-gradient(transparent, white 25%);
-}
-
-.composer {
-  max-width: 780px;
-  margin: 0 auto;
-  border: 1px solid #ccc;
-  border-radius: 22px;
-  padding: 14px 16px;
-  box-shadow: 0 2px 10px #0000000a;
-}
-
-.composer textarea {
-  width: 100%;
-  border: none;
-  outline: none;
-  resize: none;
-  font-size: 16px;
-  min-height: 35px;
-  max-height: 120px;
-  color: #171717;
-  background: transparent;
-}
-
-.composer-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 10px;
-}
-
-.composer-bottom span {
-  color: #777;
-  font-size: 12px;
-}
-
-.send {
-  background: #701b39;
-  color: white;
-  border: none;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  font-size: 20px;
-  cursor: pointer;
-}
-
-.send:hover {
-  background: #501329;
-}
-
-.notice {
-  text-align: center;
-  color: #888;
-  font-size: 11px;
-  margin-top: 10px;
-}
-
-.mobile-menu {
-  display: none;
-  border: none;
-  background: transparent;
-  font-size: 23px;
-  cursor: pointer;
-}
-
-@media(max-width:650px) {
-  .sidebar {
-    position: fixed;
-    left: -270px;
-    top: 0;
-    bottom: 0;
-    z-index: 10;
-    transition: left .2s;
-    box-shadow: 3px 0 15px #0001;
-  }
-
-  .sidebar.open {
-    left: 0;
-  }
-
-  .mobile-menu {
-    display: block;
-  }
-
-  .topbar {
-    padding: 0 15px;
-  }
-
-  .welcome h1 {
-    font-size: 27px;
-  }
-
-  .messages {
-    padding: 20px 16px 145px;
-  }
-
-  .composer-area {
-    padding: 12px;
-  }
-}
+.small{font-size:13px;color:#657b93}
 </style>
 </head>
-
 <body>
-<div class="app">
 
-<aside class="sidebar" id="sidebar">
-  <div class="brand">KJD AI</div>
+<header>
+  <div class="brand">MotorRadiz <span class="flower">✿</span></div>
+  <p>Academia y enciclopedia del mundo automotriz</p>
+</header>
 
-  <button class="new-chat" onclick="newChat()">
-    ＋ Nuevo chat
-  </button>
+<nav>
+  <a href="#inicio">Inicio</a>
+  <a href="#biblioteca">Biblioteca</a>
+  <a href="#cursos">Cursos</a>
+  <a href="#diccionario">Diccionario</a>
+  <a href="#comparador">Comparador</a>
+  <a href="#quiz">Examen</a>
+  <a href="#galeria">Galería</a>
+</nav>
 
-  <div class="history-title">TUS CONVERSACIONES</div>
-  <div class="history" id="history"></div>
+<main class="container">
 
-  <div class="profile">KJD AI · Cuenta gratuita</div>
-</aside>
-
-<main class="main">
-
-  <header class="topbar">
-    <button class="mobile-menu" onclick="toggleMenu()">☰</button>
-    <strong>KJD AI</strong>
-    <span class="plan">FREE</span>
-  </header>
-
-  <section class="messages" id="messages">
-    <div class="welcome" id="welcome">
-      <h1>¿En qué puedo ayudarte?</h1>
-      <p>Tu inteligencia artificial, a tu manera.</p>
-    </div>
-  </section>
-
-  <div class="composer-area">
-    <div class="composer">
-      <textarea id="prompt"
-        placeholder="Pregunta lo que quieras..."
-        rows="1"></textarea>
-
-      <div class="composer-bottom">
-        <span>✦ KJD AI</span>
-        <button class="send" onclick="sendMessage()">↑</button>
-      </div>
-    </div>
-    <div class="notice">
-      KJD AI puede cometer errores. Verifica la información importante.
-    </div>
+<div class="hero" id="inicio">
+  <h1>Aprende cómo funciona el mundo automotriz</h1>
+  <p>Encuentra explicaciones, conceptos, preguntas y respuestas de mecánica.</p>
+  <div class="search">
+    <input id="searchInput" placeholder="Ejemplo: ¿Qué hace el pistón?">
+    <button onclick="searchKnowledge()">Buscar</button>
   </div>
-
-</main>
+  <p class="small" style="color:#e3edfa">Prueba con: motor, pistón, aceite, frenos, batería o transmisión.</p>
 </div>
 
+<section id="biblioteca">
+  <h2>Biblioteca de preguntas y respuestas</h2>
+  <p>Selecciona una categoría o busca una explicación.</p>
+  <div class="filters" id="filters"></div>
+  <div id="results" class="grid"></div>
+</section>
+
+<section id="cursos">
+  <h2>Academia: lecciones básicas</h2>
+  <div class="grid">
+    <article class="card lesson">
+      <h3>1. Introducción al motor</h3>
+      Un motor transforma energía en movimiento. En un motor de combustión, el combustible y el aire permiten generar energía que mueve los componentes internos.
+    </article>
+    <article class="card lesson">
+      <h3>2. Sistema de lubricación</h3>
+      El aceite reduce la fricción entre piezas móviles, ayuda a controlar la temperatura y transporta partículas hacia el filtro.
+    </article>
+    <article class="card lesson">
+      <h3>3. Sistema de refrigeración</h3>
+      Ayuda a mantener el motor dentro de un rango adecuado de temperatura mediante refrigerante, radiador y otros componentes.
+    </article>
+    <article class="card lesson">
+      <h3>4. Sistema eléctrico</h3>
+      La batería, el alternador, los cables y otros componentes suministran y distribuyen energía eléctrica.
+    </article>
+    <article class="card lesson">
+      <h3>5. Transmisión</h3>
+      Transfiere la potencia del motor hacia las ruedas y permite adaptar la velocidad y la fuerza.
+    </article>
+    <article class="card lesson">
+      <h3>6. Suspensión</h3>
+      Ayuda a mantener el contacto de las ruedas con el suelo y absorbe las irregularidades del camino.
+    </article>
+  </div>
+</section>
+
+<section id="diccionario">
+  <h2>Diccionario automotriz</h2>
+  <input id="dictSearch" placeholder="Buscar una palabra..." oninput="renderDictionary()" style="width:100%">
+  <div id="dictionary" class="card" style="margin-top:15px"></div>
+</section>
+
+<section id="comparador">
+  <h2>Comparador de motores</h2>
+  <div class="card">
+    <p>Selecciona dos tipos de motores para conocer sus diferencias.</p>
+    <div class="grid">
+      <select id="engineA">
+        <option value="gasolina">Gasolina</option>
+        <option value="diesel">Diésel</option>
+        <option value="electrico">Eléctrico</option>
+        <option value="hibrido">Híbrido</option>
+      </select>
+      <select id="engineB">
+        <option value="diesel">Diésel</option>
+        <option value="gasolina">Gasolina</option>
+        <option value="electrico">Eléctrico</option>
+        <option value="hibrido">Híbrido</option>
+      </select>
+    </div>
+    <button onclick="compareEngines()" style="margin-top:12px">Comparar</button>
+    <div id="comparison" class="answer">Aquí aparecerá la comparación.</div>
+  </div>
+</section>
+
+<section id="quiz">
+  <h2>Prueba tus conocimientos</h2>
+  <div class="card">
+    <div id="quizArea"></div>
+    <button onclick="nextQuestion()" id="nextButton">Comenzar examen</button>
+    <p id="score"></p>
+  </div>
+</section>
+
+<section id="galeria">
+  <h2>Galería automotriz</h2>
+  <p>40 espacios preparados para agregar fotografías de piezas, motores y vehículos.</p>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+</main>
+
+<footer>
+  <strong>MotorRadiz <span class="flower">✿</span></strong>
+  <p>Aprender mecánica es comprender cómo funciona el movimiento.</p>
+  <p class="small" style="color:#dceaff">Contenido educativo. Las reparaciones deben realizarse con supervisión y medidas de seguridad.</p>
+</footer>
+
 <script>
-let conversations = [];
-let currentConversation = null;
+const knowledge = [
+{c:"Motor",q:"¿Qué es un motor?",k:"motor funcionamiento automóvil",a:"Es una máquina que transforma energía en movimiento. En un automóvil puede funcionar mediante combustión interna o energía eléctrica."},
+{c:"Motor",q:"¿Qué función cumple el pistón?",k:"piston cilindro movimiento",a:"Se desplaza dentro del cilindro y transmite la fuerza generada durante la combustión hacia la biela."},
+{c:"Motor",q:"¿Qué es un cilindro?",k:"cilindro motor",a:"Es una cámara cilíndrica donde se desplaza el pistón. Forma parte fundamental del motor de combustión."},
+{c:"Motor",q:"¿Qué función tiene la biela?",k:"biela piston cigüeñal",a:"Conecta el pistón con el cigüeñal y transmite el movimiento entre ambos."},
+{c:"Motor",q:"¿Qué hace el cigüeñal?",k:"cigueñal movimiento motor",a:"Convierte el movimiento alternativo de los pistones en movimiento giratorio."},
+{c:"Motor",q:"¿Qué es la culata?",k:"culata cabeza motor",a:"Es la parte que cierra la zona superior de los cilindros. Puede alojar válvulas, conductos y otros componentes."},
+{c:"Motor",q:"¿Qué hacen las válvulas?",k:"valvulas admision escape",a:"Controlan la entrada de aire o mezcla y la salida de gases del cilindro."},
+{c:"Motor",q:"¿Qué es el árbol de levas?",k:"arbol levas valvulas",a:"Es un eje que acciona las válvulas en el momento adecuado."},
+{c:"Motor",q:"¿Qué es la cilindrada?",k:"cilindrada volumen motor",a:"Es el volumen total que desplazan los pistones dentro de los cilindros. Normalmente se expresa en centímetros cúbicos o litros."},
+{c:"Motor",q:"¿Qué significa RPM?",k:"rpm revoluciones motor",a:"Significa revoluciones por minuto. Indica cuántas vueltas realiza un eje en un minuto."},
+{c:"Motor",q:"¿Qué es la relación de compresión?",k:"compresion motor",a:"Es la relación entre el volumen del cilindro cuando el pistón está abajo y cuando está arriba."},
+{c:"Lubricación",q:"¿Para qué sirve el aceite del motor?",k:"aceite lubricacion motor",a:"Reduce la fricción, ayuda a controlar la temperatura, limpia y protege las piezas internas."},
+{c:"Lubricación",q:"¿Qué hace el filtro de aceite?",k:"filtro aceite suciedad",a:"Retiene partículas y contaminantes que circulan con el aceite del motor."},
+{c:"Lubricación",q:"¿Qué pasa si el motor tiene poco aceite?",k:"poco aceite nivel",a:"Puede aumentar la fricción y la temperatura, provocar desgaste y causar daños graves. Se debe revisar el nivel siguiendo el manual del vehículo."},
+{c:"Lubricación",q:"¿Qué significa viscosidad del aceite?",k:"viscosidad sae aceite",a:"Es la resistencia del aceite a fluir. Su clasificación debe corresponder a la recomendación del fabricante."},
+{c:"Refrigeración",q:"¿Por qué se calienta un motor?",k:"calienta sobrecalentamiento temperatura",a:"Puede deberse a problemas en el sistema de refrigeración, bajo nivel de refrigerante, fugas, ventilador defectuoso u otras fallas."},
+{c:"Refrigeración",q:"¿Qué función tiene el radiador?",k:"radiador refrigeracion",a:"Ayuda a disipar el calor del refrigerante para mantener controlada la temperatura del motor."},
+{c:"Refrigeración",q:"¿Qué hace el termostato?",k:"termostato temperatura refrigerante",a:"Regula el paso del refrigerante hacia el radiador según la temperatura del motor."},
+{c:"Refrigeración",q:"¿Qué es el refrigerante?",k:"refrigerante anticongelante",a:"Es un líquido formulado para transportar calor y proteger el sistema de refrigeración contra corrosión y temperaturas extremas."},
+{c:"Refrigeración",q:"¿Qué hace el ventilador del radiador?",k:"ventilador radiador aire",a:"Mueve aire a través del radiador para ayudar a enfriar el refrigerante, especialmente cuando el vehículo está detenido o circula lentamente."},
+{c:"Transmisión",q:"¿Qué es la transmisión?",k:"transmision caja cambios",a:"Es el sistema que lleva la potencia del motor hacia las ruedas y adapta la relación entre velocidad y fuerza."},
+{c:"Transmisión",q:"¿Qué función tiene el embrague?",k:"embrague clutch",a:"Permite conectar y desconectar temporalmente la fuerza del motor de la caja de cambios."},
+{c:"Transmisión",q:"¿Qué hace la caja de cambios?",k:"caja cambios velocidades",a:"Modifica la relación de transmisión para adaptar la fuerza y la velocidad a las condiciones de conducción."},
+{c:"Transmisión",q:"¿Qué es el diferencial?",k:"diferencial ruedas curvas",a:"Permite que las ruedas motrices giren a velocidades diferentes, algo necesario al tomar una curva."},
+{c:"Frenos",q:"¿Cómo funciona el sistema de frenos?",k:"frenos detener automóvil",a:"Convierte la energía del movimiento en calor mediante fricción para reducir la velocidad o detener el vehículo."},
+{c:"Frenos",q:"¿Qué función tienen las pastillas de freno?",k:"pastillas freno disco",a:"Presionan el disco de freno para generar fricción y disminuir la velocidad de la rueda."},
+{c:"Frenos",q:"¿Qué es el ABS?",k:"abs frenos bloqueo",a:"Es un sistema antibloqueo que ayuda a evitar que las ruedas se bloqueen durante una frenada fuerte."},
+{c:"Frenos",q:"¿Para qué sirve el líquido de frenos?",k:"liquido frenos hidraulico",a:"Transmite la presión dentro del sistema hidráulico de frenos."},
+{c:"Electricidad",q:"¿Qué función tiene la batería?",k:"bateria electricidad arranque",a:"Almacena energía eléctrica y ayuda a alimentar los sistemas del vehículo y poner en marcha el motor."},
+{c:"Electricidad",q:"¿Qué hace el alternador?",k:"alternador cargar bateria",a:"Genera electricidad cuando el motor está funcionando y ayuda a mantener cargada la batería."},
+{c:"Electricidad",q:"¿Qué es una bujía?",k:"bujia chispa gasolina",a:"Produce una chispa que enciende la mezcla de aire y combustible en los motores de gasolina que utilizan encendido por chispa."},
+{c:"Electricidad",q:"¿Qué es un fusible?",k:"fusible proteccion electrica",a:"Protege un circuito eléctrico. Si la corriente supera cierto límite, el fusible interrumpe el circuito."},
+{c:"Suspensión",q:"¿Qué función tiene la suspensión?",k:"suspension comodidad ruedas",a:"Ayuda a absorber irregularidades del camino y mantener las ruedas en contacto con el suelo."},
+{c:"Suspensión",q:"¿Para qué sirven los amortiguadores?",k:"amortiguador suspension",a:"Controlan los movimientos de los resortes y reducen las oscilaciones del vehículo."},
+{c:"Suspensión",q:"¿Qué es un resorte?",k:"resorte muelle suspension",a:"Es un componente elástico que se comprime y se extiende para absorber irregularidades."},
+{c:"Neumáticos",q:"¿Qué significa presión de neumáticos?",k:"presion llantas aire",a:"Es la presión del aire dentro de la llanta. Debe mantenerse según las especificaciones del fabricante del vehículo."},
+{c:"Neumáticos",q:"¿Qué es la banda de rodadura?",k:"banda rodadura dibujo llanta",a:"Es la parte exterior del neumático que entra en contacto con el pavimento."},
+{c:"Neumáticos",q:"¿Qué es la alineación?",k:"alineacion direccion ruedas",a:"Es el ajuste de los ángulos de las ruedas según las especificaciones del vehículo."},
+{c:"Combustible",q:"¿Qué hace el inyector?",k:"inyector combustible gasolina diesel",a:"Dosifica y pulveriza el combustible para introducirlo en el motor."},
+{c:"Combustible",q:"¿Qué función tiene el filtro de aire?",k:"filtro aire motor",a:"Retiene polvo y partículas para que entre aire limpio al motor."},
+{c:"Combustible",q:"¿Qué hace la bomba de combustible?",k:"bomba gasolina combustible",a:"Envía combustible desde el depósito hacia el sistema de alimentación del motor."},
+{c:"Combustible",q:"¿Qué es el turbocompresor?",k:"turbo turbocompresor potencia",a:"Utiliza la energía de los gases de escape para impulsar una turbina conectada a un compresor que aumenta el aire que entra al motor."},
+{c:"Motor",q:"¿Qué diferencia hay entre gasolina y diésel?",k:"gasolina diesel diferencias",a:"Los motores de gasolina normalmente encienden la mezcla mediante una chispa. Los diésel encienden el combustible mediante la alta temperatura del aire comprimido."},
+{c:"Motor",q:"¿Qué es un motor de cuatro tiempos?",k:"cuatro tiempos admision compresion",a:"Realiza cuatro etapas: admisión, compresión, combustión o expansión y escape."},
+{c:"Motor",q:"¿Qué es un motor de dos tiempos?",k:"dos tiempos motor",a:"Es un motor que completa su ciclo de trabajo en dos movimientos del pistón, combinando varias etapas."},
+{c:"Electricidad",q:"¿Qué es un sensor?",k:"sensor computadora vehiculo",a:"Es un dispositivo que detecta una condición, como temperatura o presión, y envía información al sistema electrónico."},
+{c:"Electricidad",q:"¿Qué es la ECU?",k:"ecu computadora motor",a:"Es la unidad electrónica de control que recibe datos de sensores y gestiona determinadas funciones del vehículo."},
+{c:"Carrocería",q:"¿Qué es el chasis?",k:"chasis estructura carroceria",a:"Es la estructura que soporta y conecta diferentes componentes del vehículo. Su diseño depende del tipo de automóvil."},
+{c:"Carrocería",q:"¿Qué función tiene el parabrisas?",k:"parabrisas vidrio seguridad",a:"Permite la visibilidad frontal y forma parte de la estructura de seguridad del vehículo."}
+];
 
-const messages = document.getElementById("messages");
-const promptInput = document.getElementById("prompt");
+const dictionaryData = [
+["Alternador","Genera energía eléctrica cuando funciona el motor."],
+["Biela","Conecta el pistón con el cigüeñal."],
+["Cilindrada","Volumen desplazado por los pistones."],
+["Cigüeñal","Convierte el movimiento de los pistones en giro."],
+["Culata","Parte superior que cierra los cilindros."],
+["Diferencial","Permite distintas velocidades de giro entre ruedas."],
+["Embrague","Conecta y desconecta motor y transmisión."],
+["ECU","Unidad electrónica de control."],
+["Inyector","Dosifica el combustible."],
+["Pistón","Pieza móvil que se desplaza dentro del cilindro."],
+["Radiador","Disipa calor del refrigerante."],
+["Termostato","Regula el paso del refrigerante."],
+["Turbo","Compresor accionado por una turbina."],
+["RPM","Revoluciones por minuto."],
+["ABS","Sistema antibloqueo de frenos."]
+];
 
-function newChat() {
-  currentConversation = null;
-  messages.innerHTML = `
-    <div class="welcome" id="welcome">
-      <h1>¿En qué puedo ayudarte?</h1>
-      <p>Tu inteligencia artificial, a tu manera.</p>
-    </div>`;
-  promptInput.value = "";
-  renderHistory();
-  document.getElementById("sidebar").classList.remove("open");
+let currentCategory="Todos";
+
+function normalize(s){
+ return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 }
-
-function addMessage(text, type) {
-  const welcome = document.getElementById("welcome");
-  if (welcome) welcome.remove();
-
-  const div = document.createElement("div");
-  div.className = "message " + type;
-  div.textContent = text;
-  messages.appendChild(div);
-  messages.scrollTop = messages.scrollHeight;
+function renderFilters(){
+ const categories=["Todos",...new Set(knowledge.map(x=>x.c))];
+ document.getElementById("filters").innerHTML=categories.map(c=>
+ `<button class="${c===currentCategory?'active':''}" onclick="chooseCategory('${c}')">${c}</button>`
+ ).join("");
 }
-
-function sendMessage() {
-  const text = promptInput.value.trim();
-  if (!text) return;
-
-  if (!currentConversation) {
-    currentConversation = {
-      title: text.slice(0, 35),
-      messages: []
-    };
-    conversations.unshift(currentConversation);
-  }
-
-  currentConversation.messages.push({
-    text: text,
-    type: "user"
-  });
-
-  addMessage(text, "user-message");
-  promptInput.value = "";
-  renderHistory();
-
-  addMessage(
-    "La interfaz de KJD AI está funcionando. Todavía falta conectar el motor de inteligencia artificial para poder responder tus preguntas.",
-    "ai-message"
-  );
+function showCards(items){
+ const area=document.getElementById("results");
+ if(!items.length){
+  area.innerHTML='<div class="card">No encontramos esa pregunta. Prueba con otra palabra, por ejemplo: motor, pistón o batería.</div>';
+  return;
+ }
+ area.innerHTML=items.map((x,i)=>`
+ <article class="card">
+ <span class="tag">${x.c}</span>
+ <h3>${x.q}</h3>
+ <div class="answer">${x.a}</div>
+ </article>`).join("");
 }
-
-function renderHistory() {
-  const history = document.getElementById("history");
-  history.innerHTML = "";
-
-  conversations.forEach((conversation) => {
-    const item = document.createElement("div");
-    item.className = "history-item";
-    item.textContent = conversation.title;
-    item.onclick = () => loadConversation(conversation);
-    history.appendChild(item);
-  });
+function chooseCategory(c){
+ currentCategory=c;
+ renderFilters();
+ const items=c==="Todos"?knowledge:knowledge.filter(x=>x.c===c);
+ showCards(items);
 }
-
-function loadConversation(conversation) {
-  currentConversation = conversation;
-  messages.innerHTML = "";
-
-  conversation.messages.forEach(message => {
-    addMessage(
-      message.text,
-      message.type === "user" ? "user-message" : "ai-message"
-    );
-  });
-
-  document.getElementById("sidebar").classList.remove("open");
+function searchKnowledge(){
+ const value=normalize(document.getElementById("searchInput").value.trim());
+ if(!value){chooseCategory("Todos");return;}
+ const words=value.split(/\s+/).filter(w=>w.length>2 && !["que","como","para","una","del","los","las","por","sirve","hace","funcion","tiene"].includes(w));
+ const matches=knowledge.map(item=>{
+  const content=normalize(item.q+" "+item.k+" "+item.a+" "+item.c);
+  let score=0;
+  words.forEach(w=>{if(content.includes(w))score+=1;});
+  return {item,score};
+ }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).map(x=>x.item);
+ document.getElementById("results").scrollIntoView({behavior:"smooth"});
+ showCards(matches);
 }
-
-function toggleMenu() {
-  document.getElementById("sidebar").classList.toggle("open");
-}
-
-promptInput.addEventListener("keydown", (event) => {
-  if (event.key === "Enter" && !event.shiftKey) {
-    event.preventDefault();
-    sendMessage();
-  }
+document.getElementById("searchInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")searchKnowledge();
 });
-</script>
-
-</body>
-</html>
+function renderDictionary(){
+ const q=normalize(document.getElementById("dictSearch").value);
+ const found=dictionaryData.filter(x=>normalize(x[0]+" "+x[1]).includes(q));
+ document.getElementById("dictionary").innerHTML=found.length?
+ found.map(x=>`<div class="term"><strong>${x[0]}</strong><br>${x[1]}</div>`).join("")
+ : "No encontramos ese término.";
+}
+const engineInfo={
+ gasolina:"Utiliza gasolina y normalmente una chispa para encender la mezcla. Es común en automóviles ligeros.",
+ diesel:"Utiliza combustible diésel y enciende el combustible mediante la temperatura del aire comprimido.",
+ electrico:"Utiliza uno o varios motores eléctricos y energía almacenada en baterías.",
+ hibrido:"Combina un motor de combustión con uno o varios motores eléctricos."
+};
+function compareEngines(){
+ const a=document.getElementById("engineA").value;
+ const b=document.getElementById("engineB").value;
+ document.getElementById
